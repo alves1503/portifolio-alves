@@ -7,8 +7,8 @@
 
 const translations = {
   pt: {
-    title: 'Henrique Alves — Desenvolvedor Full-Stack',
-    metaDescription: 'Portfólio profissional de Henrique Alves — desenvolvimento web, arquitetura de software e experiências digitais.',
+    title: 'Henrique Alves — Desenvolvedor Full-Stack | Java, Node.js e IA',
+    metaDescription: 'Portfólio de Henrique Alves, desenvolvedor full-stack em Minas Gerais. Projetos com Java, Spring Boot, Node.js, PHP e automações com IA (RAG, chatbots e WhatsApp).',
     'a11y.skip': 'Pular para o conteúdo',
     'nav.about': 'Sobre',
     'nav.tech': 'Tecnologias',
@@ -139,8 +139,8 @@ const translations = {
     'aria.menuClose': 'Fechar menu'
   },
   en: {
-    title: 'Henrique Alves — Full-Stack Developer',
-    metaDescription: 'Professional portfolio of Henrique Alves — web development, software architecture and digital experiences.',
+    title: 'Henrique Alves — Full-Stack Developer | Java, Node.js & AI',
+    metaDescription: 'Portfolio of Henrique Alves, a full-stack developer based in Minas Gerais, Brazil. Projects with Java, Spring Boot, Node.js, PHP and AI automation (RAG, chatbots and WhatsApp).',
     'a11y.skip': 'Skip to content',
     'nav.about': 'About',
     'nav.tech': 'Technologies',

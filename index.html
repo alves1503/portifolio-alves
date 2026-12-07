@@ -1,762 +1,1323 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Henrique Alves — Desenvolvedor Full-Stack | Java, Node.js e IA</title>
+    <meta
+      name="description"
+      content="Portfólio de Henrique Alves, desenvolvedor full-stack em Minas Gerais. Projetos com Java, Spring Boot, Node.js, PHP e automações com IA (RAG, chatbots e WhatsApp)."
+    />
+    <meta name="author" content="Henrique Alves" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <meta name="theme-color" content="#ffffff" />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Henrique Alves — Desenvolvedor Full-Stack</title>
-  <meta name="description"
-    content="Portfólio profissional de Henrique Alves — desenvolvimento web, arquitetura de software e experiências digitais.">
-  <meta name="theme-color" content="#ffffff">
+    <!-- Open Graph / redes sociais -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Henrique Alves" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:title" content="Henrique Alves — Desenvolvedor Full-Stack" />
+    <meta
+      property="og:description"
+      content="Projetos com Java, Spring Boot, Node.js e automações com IA. Conheça a trajetória, os projetos e converse com o al.ai, assistente do portfólio."
+    />
+    <meta property="og:image" content="__SITE_URL__/assets/image/foto.jpeg" />
+    <meta property="og:image:alt" content="Retrato de Henrique Alves" />
+    <meta property="profile:first_name" content="Henrique" />
+    <meta property="profile:last_name" content="Alves" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Henrique Alves — Desenvolvedor Full-Stack" />
+    <meta
+      name="twitter:description"
+      content="Projetos com Java, Spring Boot, Node.js e automações com IA."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/assets/image/foto.jpeg" />
 
-  <!-- Tema aplicado antes da pintura para evitar flash -->
-  <script>
-    (function () {
-      document.documentElement.classList.add('js');
-      try {
-        if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-      } catch (e) { }
-    })();
-  </script>
+    <!-- Dados estruturados (Google rich results) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "__SITE_URL__/#henrique",
+            "name": "Henrique Alves",
+            "jobTitle": "Desenvolvedor Full-Stack",
+            "url": "__SITE_URL__/",
+            "image": "__SITE_URL__/assets/image/foto.jpeg",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "Minas Gerais",
+              "addressCountry": "BR"
+            },
+            "worksFor": { "@type": "Organization", "name": "Lider Interiores" },
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "PUC Minas" },
+            "knowsAbout": [
+              "Java",
+              "Spring Boot",
+              "Node.js",
+              "PHP",
+              "JavaScript",
+              "C#",
+              "ASP.NET Core",
+              "SQL",
+              "RAG",
+              "Inteligência Artificial",
+              "Desenvolvimento Web"
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/in/henriquedev15",
+              "https://github.com/alves1503",
+              "https://www.instagram.com/alvezns.dev/"
+            ]
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "__SITE_URL__/#webpage",
+            "url": "__SITE_URL__/",
+            "name": "Henrique Alves — Desenvolvedor Full-Stack",
+            "inLanguage": ["pt-BR", "en"],
+            "mainEntity": { "@id": "__SITE_URL__/#henrique" }
+          }
+        ]
+      }
+    </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;600&display=swap"
-    rel="stylesheet">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <!-- Styles -->
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/chat-widget.css">
-  <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
-</head>
+    <!-- Tema aplicado antes da pintura para evitar flash -->
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          if (localStorage.getItem("portfolio-theme") === "dark")
+            document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {}
+      })();
+    </script>
 
-<body>
-  <a class="skip-link" href="#main" data-i18n="a11y.skip">Pular para o conteúdo</a>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/chat-widget.css" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+  </head>
 
-  <!-- ============ HEADER ============ -->
-  <header class="header" id="header">
-    <div class="header__inner">
-      <a href="#home" class="logo" aria-label="Henrique Alves, início">
-        <span class="logo__mark" aria-hidden="true">ha</span>
-        <span class="logo__name">Henrique Alves</span>
-      </a>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Pular para o conteúdo</a>
 
-      <nav class="nav" id="nav" aria-label="Navegação principal">
-        <ul class="nav__list">
-          <li><a href="#sobre" class="nav__link" data-i18n="nav.about">Sobre</a></li>
-          <li><a href="#tech" class="nav__link" data-i18n="nav.tech">Tecnologias</a></li>
-          <li><a href="#projetos" class="nav__link" data-i18n="nav.projects">Projetos</a></li>
-          <li><a href="#experiencia" class="nav__link" data-i18n="nav.experience">Experiência</a></li>
-          <li><a href="#formacao" class="nav__link" data-i18n="nav.education">Formação</a></li>
-          <li><a href="#contato" class="nav__link" data-i18n="nav.contact">Contato</a></li>
-        </ul>
-      </nav>
+    <!-- ============ HEADER ============ -->
+    <header class="header" id="header">
+      <div class="header__inner">
+        <a href="#home" class="logo" aria-label="Henrique Alves, início">
+          <span class="logo__mark" aria-hidden="true">ha</span>
+          <span class="logo__name">Henrique Alves</span>
+        </a>
 
-      <div class="header__actions">
-        <button class="pill-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
-        <button class="pill-btn pill-btn--icon" id="themeToggle" type="button" aria-label="Ativar tema escuro"
-          aria-pressed="false">
-          <i class="fa-solid fa-moon theme-icon theme-icon--moon" aria-hidden="true"></i>
-          <i class="fa-solid fa-sun theme-icon theme-icon--sun" aria-hidden="true"></i>
-        </button>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menu" aria-expanded="false"
-          aria-controls="nav">
-          <span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+        <nav class="nav" id="nav" aria-label="Navegação principal">
+          <ul class="nav__list">
+            <li><a href="#sobre" class="nav__link" data-i18n="nav.about">Sobre</a></li>
+            <li><a href="#tech" class="nav__link" data-i18n="nav.tech">Tecnologias</a></li>
+            <li><a href="#projetos" class="nav__link" data-i18n="nav.projects">Projetos</a></li>
+            <li>
+              <a href="#experiencia" class="nav__link" data-i18n="nav.experience">Experiência</a>
+            </li>
+            <li><a href="#formacao" class="nav__link" data-i18n="nav.education">Formação</a></li>
+            <li><a href="#contato" class="nav__link" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </nav>
 
-  <main id="main">
-
-    <!-- ============ HERO (canvas) ============ -->
-    <section class="hero" id="home">
-      <div class="hero__grid js-grid" aria-hidden="true"></div>
-
-      <div class="hero__stage">
-        <!-- Cartões flutuantes (decorativos, exceto o chat) -->
-        <div class="float-card float-card--code js-float" data-depth="0.35" style="--rot:-5deg" aria-hidden="true">
-          <div class="code-card">
-            <div class="code-card__bar">
-              <span class="code-card__dots"><i></i><i></i><i></i></span>
-              <span class="code-card__file">henrique.ts</span>
-            </div>
-            <pre class="code-card__body"><code class="js-typing"></code><span class="code-card__caret"></span></pre>
-          </div>
-        </div>
-
-        <div class="float-card float-card--frame js-float" data-depth="0.5" style="--rot:4deg" aria-hidden="true">
-          <span class="frame-label"><i class="fa-solid fa-hashtag"></i> Alves.CRM</span>
-          <div class="frame-shot">
-            <img src="assets/image/inicio.png" alt="" loading="eager" decoding="async">
-          </div>
-        </div>
-
-        <div class="float-card float-card--chat js-float" data-depth="0.25" style="--rot:3deg">
-          <button type="button" class="chat-card js-open-chat">
-            <img src="assets/image/ia.png" alt="" class="chat-card__avatar">
-            <span class="chat-card__body">
-              <span class="chat-card__name">al.ai <small data-i18n="hero.chatNow">agora</small></span>
-              <span class="chat-card__bubble" data-i18n="hero.chatBubble">Pergunte sobre os projetos do Henrique.</span>
-            </span>
+        <div class="header__actions">
+          <button class="pill-btn" id="langToggle" type="button" aria-label="Switch to English">
+            EN
+          </button>
+          <button
+            class="pill-btn pill-btn--icon"
+            id="themeToggle"
+            type="button"
+            aria-label="Ativar tema escuro"
+            aria-pressed="false"
+          >
+            <i class="fa-solid fa-moon theme-icon theme-icon--moon" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun theme-icon theme-icon--sun" aria-hidden="true"></i>
+          </button>
+          <button
+            class="nav-toggle"
+            id="navToggle"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <span></span><span></span>
           </button>
         </div>
-
-        <div class="float-card float-card--status js-float" data-depth="0.4" style="--rot:-3deg" aria-hidden="true">
-          <div class="status-card">
-            <span class="status-card__dot"></span>
-            <span>
-              <strong data-i18n="hero.statusTitle">Disponível para oportunidades</strong>
-              <small data-i18n="hero.statusPlace">Minas Gerais, Brasil</small>
-            </span>
-          </div>
-        </div>
-
-        <!-- Conteúdo principal -->
-        <div class="hero__content">
-          <p class="hero__hello js-hero-in" data-i18n="hero.hello">Olá, eu sou o Henrique Alves.</p>
-
-          <div class="selection js-selection">
-            <h1 class="hero__title">
-              <span class="sr-only" data-i18n="hero.srTitle">Henrique Alves, desenvolvedor</span>
-              <span class="hero__word">full-stack.</span>
-            </h1>
-            <span class="selection__frame" aria-hidden="true">
-              <i class="h h--tl"></i><i class="h h--tc"></i><i class="h h--tr"></i>
-              <i class="h h--bl"></i><i class="h h--bc"></i><i class="h h--br"></i>
-            </span>
-            <span class="selection__size js-size" aria-hidden="true">0 × 0</span>
-          </div>
-
-          <p class="hero__subtitle js-hero-in" data-i18n="hero.subtitle">
-            Desenvolvedor Full-Stack focado em soluções web escaláveis, integrações de sistemas e automações com IA, com
-            atenção a performance, usabilidade e arquitetura sustentável.
-          </p>
-
-          <div class="hero__cta js-hero-in">
-            <a href="#projetos" class="btn btn--primary"><span data-i18n="hero.ctaPrimary">Ver projetos</span></a>
-            <a href="./assets/curriculo/Curriculo-Henrique.pdf" class="btn btn--ghost" target="_blank" rel="noopener">
-              <span data-i18n="hero.ctaSecondary">Baixar currículo</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Cursores multiplayer -->
-        <div class="cursors" aria-hidden="true">
-          <div class="mcursor js-mcursor" style="--c:#2156f3; left:22%; top:30%" data-from="-420,-260" data-delay="0"
-            data-path="0,0 140,-60 60,90 -80,40 0,0">
-            <svg viewBox="0 0 20 22" width="18" height="20"><path d="M3 2.5v15.6l4.6-4.2h7.2z" /></svg>
-            <span>Henrique</span>
-          </div>
-          <div class="mcursor js-mcursor mcursor--desk" style="--c:#ef5533; left:74%; top:62%" data-from="460,240" data-delay="350"
-            data-path="0,0 -160,40 -60,-110 90,-60 0,0">
-            <svg viewBox="0 0 20 22" width="18" height="20"><path d="M3 2.5v15.6l4.6-4.2h7.2z" /></svg>
-            <span>back-end</span>
-          </div>
-          <div class="mcursor js-mcursor" style="--c:#1bc47d; left:63%; top:22%" data-from="300,-320" data-delay="700"
-            data-path="0,0 -120,80 40,140 120,30 0,0">
-            <svg viewBox="0 0 20 22" width="18" height="20"><path d="M3 2.5v15.6l4.6-4.2h7.2z" /></svg>
-            <span>front-end</span>
-          </div>
-          <div class="mcursor js-mcursor mcursor--desk" style="--c:#6465ed; left:30%; top:74%" data-from="-380,300"
-            data-delay="1050" data-path="0,0 120,-70 210,20 60,60 0,0">
-            <svg viewBox="0 0 20 22" width="18" height="20"><path d="M3 2.5v15.6l4.6-4.2h7.2z" /></svg>
-            <span>IA + RAG</span>
-          </div>
-          <div class="mcursor js-mcursor mcursor--desk" style="--c:#ee46d3; left:86%; top:38%" data-from="420,-80"
-            data-delay="1400" data-path="0,0 -90,110 -190,30 -60,-70 0,0">
-            <svg viewBox="0 0 20 22" width="18" height="20"><path d="M3 2.5v15.6l4.6-4.2h7.2z" /></svg>
-            <span>n8n</span>
-          </div>
-          <div class="mcursor js-mcursor mcursor--desk mcursor--dark-label" style="--c:#ffc700; left:9%; top:52%"
-            data-from="-300,60" data-delay="1750" data-path="0,0 90,-100 170,-20 70,70 0,0">
-            <svg viewBox="0 0 20 22" width="18" height="20"><path d="M3 2.5v15.6l4.6-4.2h7.2z" /></svg>
-            <span>Docker</span>
-          </div>
-        </div>
       </div>
+    </header>
 
-      <a href="#sobre" class="scroll-cue" aria-label="Rolar até a seção Sobre">
-        <span class="scroll-cue__line"></span>
-      </a>
-    </section>
+    <main id="main">
+      <!-- ============ HERO (canvas) ============ -->
+      <section class="hero" id="home">
+        <div class="hero__grid js-grid" aria-hidden="true"></div>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <ul class="marquee__list">
-          <li><i class="fa-brands fa-node-js"></i>Node.js</li>
-          <li><i class="fa-brands fa-react"></i>React</li>
-          <li><i class="fa-brands fa-java"></i>Spring Boot</li>
-          <li><i class="fa-brands fa-python"></i>Python</li>
-          <li><i class="fa-brands fa-php"></i>PHP</li>
-          <li><i class="fa-brands fa-docker"></i>Docker</li>
-          <li><i class="fa-brands fa-aws"></i>AWS</li>
-          <li><i class="fa-solid fa-diagram-project"></i>n8n</li>
-          <li><i class="fa-solid fa-database"></i>MySQL</li>
-          <li><i class="fa-solid fa-robot"></i>OpenAI API</li>
-          <li><i class="fa-brands fa-figma"></i>Figma</li>
-        </ul>
-        <ul class="marquee__list">
-          <li><i class="fa-brands fa-node-js"></i>Node.js</li>
-          <li><i class="fa-brands fa-react"></i>React</li>
-          <li><i class="fa-brands fa-java"></i>Spring Boot</li>
-          <li><i class="fa-brands fa-python"></i>Python</li>
-          <li><i class="fa-brands fa-php"></i>PHP</li>
-          <li><i class="fa-brands fa-docker"></i>Docker</li>
-          <li><i class="fa-brands fa-aws"></i>AWS</li>
-          <li><i class="fa-solid fa-diagram-project"></i>n8n</li>
-          <li><i class="fa-solid fa-database"></i>MySQL</li>
-          <li><i class="fa-solid fa-robot"></i>OpenAI API</li>
-          <li><i class="fa-brands fa-figma"></i>Figma</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- ============ SOBRE ============ -->
-    <section class="section about" id="sobre">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title js-title" data-i18n="about.title">Sobre mim</h2>
-        </header>
-
-        <div class="about__grid">
-          <aside class="profile" aria-label="Perfil">
-            <span class="frame-label"><i class="fa-solid fa-hashtag" aria-hidden="true"></i> <span
-                data-i18n="about.profileLabel">perfil</span></span>
-            <div class="profile__card">
-              <div class="profile__photo">
-                <img src="assets/image/foto.jpeg" alt="Retrato de Henrique Alves" loading="lazy" decoding="async">
+        <div class="hero__stage">
+          <!-- Cartões flutuantes (decorativos, exceto o chat) -->
+          <div
+            class="float-card float-card--code js-float"
+            data-depth="0.35"
+            style="--rot: -5deg"
+            aria-hidden="true"
+          >
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__dots"><i></i><i></i><i></i></span>
+                <span class="code-card__file">henrique.ts</span>
               </div>
-              <div class="profile__info">
-                <p class="profile__name">Henrique Alves</p>
-                <p class="profile__role" data-i18n="about.role">Desenvolvedor Full-Stack</p>
-                <p class="profile__status"><span class="status-card__dot" aria-hidden="true"></span><span
-                    data-i18n="hero.statusTitle">Disponível para oportunidades</span></p>
-              </div>
-              <div class="profile__links">
-                <a href="https://www.linkedin.com/in/henriquedev15" target="_blank" rel="noreferrer"
-                  aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-                <a href="https://github.com/alves1503" target="_blank" rel="noreferrer" aria-label="GitHub"><i
-                    class="fa-brands fa-github" aria-hidden="true"></i></a>
-                <a href="./assets/curriculo/Curriculo-Henrique.pdf" target="_blank" rel="noopener"
-                  class="profile__cv"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span
-                    data-i18n="about.cv">Currículo</span></a>
-              </div>
-            </div>
-          </aside>
-
-          <div class="about__body">
-            <p class="about__lead" data-i18n="about.lead">Construo produtos digitais, APIs e automações que resolvem
-              desafios reais com eficiência e escalabilidade.</p>
-
-            <div class="about__text">
-              <p data-i18n="about.body1">Sou desenvolvedor Full-Stack e entrego código limpo, arquitetura robusta e
-                interfaces intuitivas, sempre buscando resultados mensuráveis para usuários e negócios.</p>
-              <p data-i18n="about.body2">Atuo em back-end, integração de sistemas, automação e inteligência
-                artificial, com Node.js, React, PHP, Python, MySQL, Docker e n8n. Busco evolução contínua e uma visão
-                estratégica de tecnologia, produto e entrega.</p>
-            </div>
-
-            <dl class="facts">
-              <div class="facts__item">
-                <dt data-i18n="about.factNow">Hoje</dt>
-                <dd data-i18n="about.factNowValue">Assistente de TI na Lider Interiores</dd>
-              </div>
-              <div class="facts__item">
-                <dt data-i18n="about.factStudy">Estudando</dt>
-                <dd data-i18n="about.factStudyValue">Análise e Desenvolvimento de Sistemas na PUC Minas</dd>
-              </div>
-              <div class="facts__item">
-                <dt data-i18n="about.factFocus">Foco</dt>
-                <dd data-i18n="about.factFocusValue">Back-end, integrações e IA aplicada</dd>
-              </div>
-              <div class="facts__item">
-                <dt data-i18n="about.factBase">Base</dt>
-                <dd data-i18n="hero.statusPlace">Minas Gerais, Brasil</dd>
-              </div>
-            </dl>
-
-            <blockquote class="about__quote">
-              <p data-i18n="about.quote">Tudo o que fizerem, façam de todo o coração, como para o Senhor.</p>
-              <cite data-i18n="about.signature">Colossenses 3:23</cite>
-            </blockquote>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ TECNOLOGIAS ============ -->
-    <section class="section tech" id="tech">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title js-title" data-i18n="tech.title">Tecnologias</h2>
-          <p class="section-sub" data-i18n="tech.subtitle">Ferramentas que uso para construir aplicações modernas e
-            seguras.</p>
-        </header>
-
-        <div class="stack">
-          <div class="stack__row">
-            <div class="stack__head">
-              <h3 data-i18n="tech.backend">Back-end e dados</h3>
-              <p data-i18n="tech.backendText">APIs, regras de negócio e bancos de dados.</p>
-            </div>
-            <ul class="stack__apps">
-              <li class="app" style="--b:#5fa04e"><span class="app__icon"><i class="fa-brands fa-node-js"></i></span>Node.js</li>
-              <li class="app" style="--b:#e76f00"><span class="app__icon"><i class="fa-brands fa-java"></i></span>Java</li>
-              <li class="app" style="--b:#6db33f"><span class="app__icon"><i class="fa-solid fa-leaf"></i></span>Spring Boot</li>
-              <li class="app" style="--b:#3776ab"><span class="app__icon"><i class="fa-brands fa-python"></i></span>Python</li>
-              <li class="app" style="--b:#777bb4"><span class="app__icon"><i class="fa-brands fa-php"></i></span>PHP</li>
-              <li class="app" style="--b:#00758f"><span class="app__icon"><i class="fa-solid fa-database"></i></span>SQL</li>
-              <li class="app" style="--b:#47a248"><span class="app__icon"><i class="fa-solid fa-layer-group"></i></span>MongoDB</li>
-            </ul>
-          </div>
-
-          <div class="stack__row">
-            <div class="stack__head">
-              <h3 data-i18n="tech.frontend">Front-end</h3>
-              <p data-i18n="tech.frontendText">Interfaces responsivas, acessíveis e rápidas.</p>
-            </div>
-            <ul class="stack__apps">
-              <li class="app" style="--b:#e34f26"><span class="app__icon"><i class="fa-brands fa-html5"></i></span>HTML5</li>
-              <li class="app" style="--b:#1572b6"><span class="app__icon"><i class="fa-brands fa-css3-alt"></i></span>CSS3</li>
-              <li class="app" style="--b:#d4b400"><span class="app__icon"><i class="fa-brands fa-js"></i></span>JavaScript</li>
-              <li class="app" style="--b:#3178c6"><span class="app__icon app__icon--text">TS</span>TypeScript</li>
-              <li class="app" style="--b:#149eca"><span class="app__icon"><i class="fa-brands fa-react"></i></span>React</li>
-              <li class="app" style="--b:#7952b3"><span class="app__icon"><i class="fa-brands fa-bootstrap"></i></span>Bootstrap</li>
-              <li class="app" style="--b:#06b6d4"><span class="app__icon"><i class="fa-solid fa-wind"></i></span>Tailwind CSS</li>
-            </ul>
-          </div>
-
-          <div class="stack__row">
-            <div class="stack__head">
-              <h3 data-i18n="tech.cloud">Cloud, IA e ferramentas</h3>
-              <p data-i18n="tech.cloudText">Deploy, automação e o dia a dia de desenvolvimento.</p>
-            </div>
-            <ul class="stack__apps">
-              <li class="app" style="--b:#2496ed"><span class="app__icon"><i class="fa-brands fa-docker"></i></span>Docker</li>
-              <li class="app" style="--b:#ff9900"><span class="app__icon"><i class="fa-brands fa-aws"></i></span>AWS</li>
-              <li class="app" style="--b:#ea4b71"><span class="app__icon"><i class="fa-solid fa-diagram-project"></i></span>n8n</li>
-              <li class="app" style="--b:#10a37f"><span class="app__icon"><i class="fa-solid fa-robot"></i></span><span data-i18n="tech.genai">IA generativa</span></li>
-              <li class="app" style="--b:#f05032"><span class="app__icon"><i class="fa-brands fa-git-alt"></i></span>Git e GitHub</li>
-              <li class="app" style="--b:#a259ff"><span class="app__icon"><i class="fa-brands fa-figma"></i></span>Figma</li>
-              <li class="app" style="--b:#ff6c37"><span class="app__icon"><i class="fa-solid fa-paper-plane"></i></span>Postman</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROJETOS ============ -->
-    <section class="section projects" id="projetos">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title js-title" data-i18n="projects.title">Projetos selecionados</h2>
-          <p class="section-sub" data-i18n="projects.subtitle">Casos reais de desenvolvimento web, back-end e
-            experiência do usuário.</p>
-        </header>
-
-        <div class="projects__grid">
-
-          <article class="project">
-            <a class="project__media js-hover-label" href="https://github.com/alves1503/crm-alves" target="_blank"
-              rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-label-key="projects.viewCode">
-              <span class="frame-label"><i class="fa-solid fa-hashtag"></i> Alves.CRM</span>
-              <span class="frame-shot"><img src="./assets/image/inicio.png" alt="" loading="lazy" decoding="async"></span>
-            </a>
-            <div class="project__body">
-              <h3 data-i18n="projects.alvesCrmTitle">Alves.CRM — Atendimento inteligente com IA</h3>
-              <p data-i18n="projects.alvesCrmText">CRM web para gerenciar atendimentos, conversas via WhatsApp, leads e
-                reuniões.</p>
-              <ul class="tags">
-                <li>Java</li><li>Spring Boot</li><li>React</li><li>MySQL</li><li>Redis</li><li>OpenAI API</li>
-                <li>Evolution API</li><li>RAG</li><li>Docker</li>
-              </ul>
-              <div class="project__links">
-                <a href="https://github.com/alves1503/crm-alves" target="_blank" rel="noopener noreferrer"
-                  class="text-link"><i class="fa-brands fa-github" aria-hidden="true"></i><span
-                    data-i18n="projects.code">Código no GitHub</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <a class="project__media js-hover-label" href="https://github.com/alves1503/nexchat-evolution"
-              target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"
-              data-label-key="projects.viewCode">
-              <span class="frame-label"><i class="fa-solid fa-hashtag"></i> nexchat-evolution</span>
-              <span class="frame-shot"><img src="./assets/image/n8n.png" alt="" loading="lazy" decoding="async"></span>
-            </a>
-            <div class="project__body">
-              <h3 data-i18n="projects.qwenN8nTitle">Agente de IA para WhatsApp — Qwen e n8n</h3>
-              <p data-i18n="projects.qwenN8nText">Laboratório experimental com Qwen 3.6 Plus, n8n, Evolution API, MySQL
-                e RAG.</p>
-              <ul class="tags">
-                <li>Qwen 3.6 Plus</li><li>n8n</li><li>Evolution API</li><li>MySQL</li><li>RAG</li><li>Docker</li>
-                <li>Prompt Injection</li>
-              </ul>
-              <div class="project__links">
-                <a href="https://github.com/alves1503/nexchat-evolution" target="_blank" rel="noopener noreferrer"
-                  class="text-link"><i class="fa-brands fa-github" aria-hidden="true"></i><span
-                    data-i18n="projects.code">Código no GitHub</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <a class="project__media js-hover-label" href="https://github.com/alves1503/chat-product-php"
-              target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"
-              data-label-key="projects.viewCode">
-              <span class="frame-label"><i class="fa-solid fa-hashtag"></i> chat-product-php</span>
-              <span class="frame-shot"><img src="./assets/image/chatbot-php.png" alt="" loading="lazy"
-                  decoding="async"></span>
-            </a>
-            <div class="project__body">
-              <h3 data-i18n="projects.chatbotTitle">Chatbot inteligente para atendimento</h3>
-              <p data-i18n="projects.chatbotText">Aplicação full-stack de atendimento automatizado com chat em tempo
-                real.</p>
-              <ul class="tags">
-                <li>PHP</li><li>React</li><li>MySQL</li><li>Vite</li><li>Swagger</li><li>Gemini API</li>
-                <li>Docker</li><li>REST API</li>
-              </ul>
-              <div class="project__links">
-                <a href="https://github.com/alves1503/chat-product-php" target="_blank" rel="noopener noreferrer"
-                  class="text-link"><i class="fa-brands fa-github" aria-hidden="true"></i><span
-                    data-i18n="projects.code">Código no GitHub</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <a class="project__media js-hover-label" href="https://github.com/alves1503/sistema-denuncias"
-              target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"
-              data-label-key="projects.viewCode">
-              <span class="frame-label"><i class="fa-solid fa-hashtag"></i> sistema-denuncias</span>
-              <span class="frame-shot"><img src="./assets/image/denuncias-csharp.png" alt="" loading="lazy"
-                  decoding="async"></span>
-            </a>
-            <div class="project__body">
-              <h3 data-i18n="projects.complaintsTitle">Plataforma de gestão de denúncias</h3>
-              <p data-i18n="projects.complaintsText">Solução acadêmica em ASP.NET Core MVC.</p>
-              <ul class="tags">
-                <li>C#</li><li>ASP.NET Core</li><li>Entity Framework</li><li>SQL Server</li><li>Razor</li>
-                <li>Bootstrap</li>
-              </ul>
-              <div class="project__links">
-                <a href="https://github.com/alves1503/sistema-denuncias" target="_blank" rel="noopener noreferrer"
-                  class="text-link"><i class="fa-brands fa-github" aria-hidden="true"></i><span
-                    data-i18n="projects.code">Código no GitHub</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <a class="project__media js-hover-label"
-              href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t13-g1-turma-13/codigo-fonte/HomePage/index.html"
-              target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"
-              data-label-key="projects.viewLive">
-              <span class="frame-label"><i class="fa-solid fa-hashtag"></i> conexao-editores</span>
-              <span class="frame-shot"><img src="./assets/image/conexao-editores.png" alt="" loading="lazy"
-                  decoding="async"></span>
-            </a>
-            <div class="project__body">
-              <h3 data-i18n="projects.editorsTitle">Conexão Editores</h3>
-              <p data-i18n="projects.editorsText">Plataforma front-end para conectar clientes e editores de vídeo.</p>
-              <ul class="tags">
-                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>UI/UX</li><li>Figma</li><li>Responsivo</li>
-              </ul>
-              <div class="project__links">
-                <a href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t13-g1-turma-13/codigo-fonte/HomePage/index.html"
-                  target="_blank" rel="noopener noreferrer" class="text-link"><i
-                    class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span
-                    data-i18n="projects.live">Ver ao vivo</span></a>
-                <a href="https://github.com/alves1503/conexao-editores" target="_blank" rel="noopener noreferrer"
-                  class="text-link"><i class="fa-brands fa-github" aria-hidden="true"></i><span
-                    data-i18n="projects.code">Código no GitHub</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <a class="project__media js-hover-label" href="https://github.com/alves1503/account" target="_blank"
-              rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-label-key="projects.viewCode">
-              <span class="frame-label"><i class="fa-solid fa-hashtag"></i> account</span>
-              <span class="frame-shot"><img src="assets/image/node.jpg" alt="" loading="lazy" decoding="async"></span>
-            </a>
-            <div class="project__body">
-              <h3 data-i18n="projects.accountTitle">Account — Simulador financeiro</h3>
-              <p data-i18n="projects.accountText">Aplicação de terminal para simular operações bancárias.</p>
-              <ul class="tags">
-                <li>Node.js</li><li>JavaScript</li><li>Inquirer</li><li>CLI</li><li>File System</li>
-              </ul>
-              <div class="project__links">
-                <a href="https://github.com/alves1503/account" target="_blank" rel="noopener noreferrer"
-                  class="text-link"><i class="fa-brands fa-github" aria-hidden="true"></i><span
-                    data-i18n="projects.code">Código no GitHub</span></a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-
-      <!-- Cursor-etiqueta que segue o mouse sobre os projetos -->
-      <div class="hover-label" aria-hidden="true">
-        <svg viewBox="0 0 20 22" width="18" height="20"><path d="M3 2.5v15.6l4.6-4.2h7.2z" /></svg>
-        <span class="js-hover-label-text">Ver código</span>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIÊNCIA ============ -->
-    <section class="section experience" id="experiencia">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title js-title" data-i18n="experience.title">Experiência profissional</h2>
-        </header>
-
-        <div class="career">
-          <article class="company">
-            <header class="company__head">
-              <span class="company__logo" aria-hidden="true">LI</span>
-              <div>
-                <h3 class="company__name">Lider Interiores</h3>
-                <p class="company__meta" data-i18n="experience.liderMeta">3 cargos, com crescimento interno até a área de TI</p>
-              </div>
-            </header>
-
-            <ol class="roles">
-              <li class="role role--current">
-                <div class="role__top">
-                  <h4 data-i18n="experience.itTitle">Assistente de TI</h4>
-                  <span class="badge"><span class="badge__dot" aria-hidden="true"></span><span
-                      data-i18n="experience.current">Atual</span></span>
-                </div>
-                <p class="role__period" data-i18n="experience.itPeriod">Mar 2026 — atual</p>
-                <p class="role__text" data-i18n="experience.itText">Desenvolvimento de aplicações web.</p>
-                <ul class="tags">
-                  <li>PHP (MVC)</li><li>JavaScript</li><li>Bootstrap</li><li>Node.js</li><li>REST API</li>
-                  <li>RAG</li><li>Embeddings</li>
-                </ul>
-              </li>
-
-              <li class="role">
-                <div class="role__top">
-                  <h4 data-i18n="experience.planningTitle">Assistente de planejamento e controle de produção</h4>
-                </div>
-                <p class="role__period" data-i18n="experience.planningPeriod">Out 2024 — Fev 2026</p>
-                <p class="role__text" data-i18n="experience.planningText">Apoio ao planejamento e controle de produção.</p>
-              </li>
-
-              <li class="role">
-                <div class="role__top">
-                  <h4 data-i18n="experience.traineeTitle">Aprendiz administrativo</h4>
-                </div>
-                <p class="role__period" data-i18n="experience.traineePeriod">Ago 2026 — Set 2024</p>
-                <p class="role__text" data-i18n="experience.traineeText">Atuação como aprendiz administrativo.</p>
-              </li>
-            </ol>
-          </article>
-
-          <article class="company">
-            <header class="company__head">
-              <span class="company__logo company__logo--alt" aria-hidden="true">PUC</span>
-              <div>
-                <h3 class="company__name">PUC Minas</h3>
-                <p class="company__meta" data-i18n="experience.pucMeta">Monitoria acadêmica</p>
-              </div>
-            </header>
-
-            <ol class="roles">
-              <li class="role">
-                <div class="role__top">
-                  <h4 data-i18n="experience.mentorTitle">Monitor de projeto Front-End</h4>
-                </div>
-                <p class="role__period" data-i18n="experience.mentorPeriod">Ago 2025 — Dez 2025</p>
-                <p class="role__text" data-i18n="experience.mentorText">Mentoria acadêmica em engenharia de software.</p>
-                <ul class="tags">
-                  <li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li>
-                </ul>
-              </li>
-            </ol>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FORMAÇÃO ============ -->
-    <section class="section education" id="formacao">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title js-title" data-i18n="education.title">Formação e aprendizado contínuo</h2>
-        </header>
-
-        <div class="tabs">
-          <div class="tabs__buttons" role="tablist" aria-label="Categorias de formação">
-            <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="tab-grad" id="tabbtn-grad"
-              data-tab="grad"><span data-i18n="education.tabDegree">Graduação</span></button>
-            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-tec" id="tabbtn-tec"
-              data-tab="tec" tabindex="-1"><span data-i18n="education.tabTech">Certificação técnica</span></button>
-            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-idi" id="tabbtn-idi"
-              data-tab="idi" tabindex="-1"><span data-i18n="education.tabLang">Idiomas</span></button>
-            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-cursos" id="tabbtn-cursos"
-              data-tab="cursos" tabindex="-1"><span data-i18n="education.tabCourses">Cursos</span></button>
-          </div>
-
-          <div class="tabs__panels">
-            <div class="tab-panel is-active" id="tab-grad" role="tabpanel" aria-labelledby="tabbtn-grad" tabindex="0">
-              <div class="edu-item edu-item--lead">
-                <h3 data-i18n="education.degreeTitle">Graduação em Análise e Desenvolvimento de Sistemas</h3>
-                <p class="edu-item__meta" data-i18n="education.degreeMeta">PUC Minas, 2025 a 2028</p>
-                <p data-i18n="education.degreeText">Formação voltada a engenharia de software, estruturas de dados e
-                  desenvolvimento web.</p>
-              </div>
-            </div>
-
-            <div class="tab-panel" id="tab-tec" role="tabpanel" aria-labelledby="tabbtn-tec" tabindex="0" hidden>
-              <div class="edu-item edu-item--lead">
-                <h3 data-i18n="education.techTitle">Formação técnica em qualificação profissional</h3>
-                <p class="edu-item__meta" data-i18n="education.techMeta">PUC Minas, 2025 a 2026</p>
-                <p data-i18n="education.techText">Fundamentos sólidos em lógica de programação, Front-End, Back-End,
-                  banco de dados e redes.</p>
-              </div>
-            </div>
-
-            <div class="tab-panel" id="tab-idi" role="tabpanel" aria-labelledby="tabbtn-idi" tabindex="0" hidden>
-              <div class="edu-item edu-item--lead">
-                <h3 data-i18n="education.langTitle">Inglês — Nível básico</h3>
-                <p class="edu-item__meta" data-i18n="education.langMeta">KNN / Knowledge Now, desde 2025</p>
-                <p data-i18n="education.langText">Inglês em desenvolvimento.</p>
-              </div>
-            </div>
-
-            <div class="tab-panel" id="tab-cursos" role="tabpanel" aria-labelledby="tabbtn-cursos" tabindex="0" hidden>
-              <ul class="course-list">
-                <li class="edu-item">
-                  <h3 data-i18n="education.courseHtml">HTML5 e CSS3</h3>
-                  <p class="edu-item__meta" data-i18n="education.courseHtmlMeta">Curso em Vídeo, 2025</p>
-                </li>
-                <li class="edu-item">
-                  <h3 data-i18n="education.courseAlgorithms">Algoritmos e lógica de programação</h3>
-                  <p class="edu-item__meta" data-i18n="education.courseAlgorithmsMeta">Udemy, 2025</p>
-                </li>
-                <li class="edu-item">
-                  <h3 data-i18n="education.courseFigma">PRO FIGMA | UI DESIGN com Figma do zero ao especialista</h3>
-                  <p class="edu-item__meta" data-i18n="education.courseFigmaMeta">Udemy, 2025</p>
-                </li>
-                <li class="edu-item">
-                  <h3 data-i18n="education.courseGemini">Imersão IA Google Gemini</h3>
-                  <p class="edu-item__meta" data-i18n="education.courseGeminiMeta">Alura, 2025</p>
-                </li>
-                <li class="edu-item">
-                  <h3 data-i18n="education.courseGit">Git e GitHub do básico ao avançado</h3>
-                  <p class="edu-item__meta" data-i18n="education.courseGitMeta">Udemy, 2025</p>
-                </li>
-                <li class="edu-item">
-                  <h3 data-i18n="education.courseWex">WEX - End to End Engineering</h3>
-                  <p class="edu-item__meta" data-i18n="education.courseWexMeta">DIO, 2025</p>
-                </li>
-                <li class="edu-item">
-                  <h3 data-i18n="education.courseN8n">Santander 2025 - Automação com N8N</h3>
-                  <p class="edu-item__meta" data-i18n="education.courseN8nMeta">Udemy, 2025</p>
-                </li>
-              </ul>
+              <pre
+                class="code-card__body"
+              ><code class="js-typing"></code><span class="code-card__caret"></span></pre>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ============ CONTATO ============ -->
-    <section class="section contact" id="contato">
-      <div class="contact__dots js-dots" aria-hidden="true"></div>
-      <div class="mcursor mcursor--contact js-contact-cursor" style="--c:#1bc47d" aria-hidden="true">
-        <svg viewBox="0 0 20 22" width="18" height="20"><path d="M3 2.5v15.6l4.6-4.2h7.2z" /></svg>
-        <span data-i18n="contact.cursor">você</span>
-      </div>
-
-      <div class="container contact__inner">
-        <header class="contact__head">
-          <h2 class="contact__title js-title" data-i18n="contact.title">Vamos construir algo relevante juntos?</h2>
-          <p class="section-sub" data-i18n="contact.subtitle">Aberto a novos projetos, parcerias e oportunidades.</p>
-        </header>
-
-        <div class="contact__grid">
-          <div class="contact__info">
-            <p data-i18n="contact.text">Disponível para projetos em desenvolvimento web, automação e soluções digitais
-              que geram valor real.</p>
-
-            <a href="mailto:henriquefdalves15@email.com" class="contact__email">henriquefdalves15@email.com</a>
-
-            <p class="contact__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span
-                data-i18n="hero.statusPlace">Minas Gerais, Brasil</span></p>
-
-            <ul class="social-row">
-              <li><a href="https://www.linkedin.com/in/henriquedev15" class="social-link" rel="noreferrer"
-                  target="_blank"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a></li>
-              <li><a href="https://github.com/alves1503" class="social-link" rel="noreferrer" target="_blank"><i
-                    class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a></li>
-              <li><a href="https://www.instagram.com/alvezns.dev/" class="social-link" rel="noreferrer"
-                  target="_blank"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a></li>
-            </ul>
+          <div
+            class="float-card float-card--frame js-float"
+            data-depth="0.5"
+            style="--rot: 4deg"
+            aria-hidden="true"
+          >
+            <span class="frame-label"><i class="fa-solid fa-hashtag"></i> Alves.CRM</span>
+            <div class="frame-shot">
+              <img src="assets/image/inicio.png" alt="Tela do Alves.CRM, CRM com atendimento por IA" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" />
+            </div>
           </div>
 
-          <form class="contact__form" id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name" data-i18n="form.name">Nome</label>
-                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Seu nome"
-                  data-i18n-attr="form.namePlaceholder">
-              </div>
-              <div class="form-group">
-                <label for="email" data-i18n="form.email">E-mail</label>
-                <input type="email" id="email" name="email" required autocomplete="email" placeholder="seu@email.com"
-                  data-i18n-attr="form.emailPlaceholder">
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="message" data-i18n="form.message">Mensagem</label>
-              <textarea id="message" name="message" rows="5" required placeholder="Conte um pouco sobre seu projeto..."
-                data-i18n-attr="form.messagePlaceholder"></textarea>
-            </div>
-            <button type="submit" class="btn btn--primary btn--full">
-              <span data-i18n="form.submit">Enviar mensagem</span>
+          <div class="float-card float-card--chat js-float" data-depth="0.25" style="--rot: 3deg">
+            <button type="button" class="chat-card js-open-chat">
+              <img src="assets/image/ia.jpg" alt="" width="36" height="36" class="chat-card__avatar" />
+              <span class="chat-card__body">
+                <span class="chat-card__name"
+                  >al.ai <small data-i18n="hero.chatNow">agora</small></span
+                >
+                <span class="chat-card__bubble" data-i18n="hero.chatBubble"
+                  >Pergunte sobre os projetos do Henrique.</span
+                >
+              </span>
             </button>
-            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
-          </form>
+          </div>
+
+          <div
+            class="float-card float-card--status js-float"
+            data-depth="0.4"
+            style="--rot: -3deg"
+            aria-hidden="true"
+          >
+            <div class="status-card">
+              <span class="status-card__dot"></span>
+              <span>
+                <strong data-i18n="hero.statusTitle">Disponível para oportunidades</strong>
+                <small data-i18n="hero.statusPlace">Minas Gerais, Brasil</small>
+              </span>
+            </div>
+          </div>
+
+          <!-- Conteúdo principal -->
+          <div class="hero__content">
+            <p class="hero__hello js-hero-in" data-i18n="hero.hello">
+              Olá, eu sou o Henrique Alves.
+            </p>
+
+            <div class="selection js-selection">
+              <h1 class="hero__title">
+                <span class="sr-only" data-i18n="hero.srTitle">Henrique Alves, desenvolvedor</span>
+                <span class="hero__word">full-stack.</span>
+              </h1>
+              <span class="selection__frame" aria-hidden="true">
+                <i class="h h--tl"></i><i class="h h--tc"></i><i class="h h--tr"></i>
+                <i class="h h--bl"></i><i class="h h--bc"></i><i class="h h--br"></i>
+              </span>
+              <span class="selection__size js-size" aria-hidden="true">0 × 0</span>
+            </div>
+
+            <p class="hero__subtitle js-hero-in" data-i18n="hero.subtitle">
+              Desenvolvedor Full-Stack focado em soluções web escaláveis, integrações de sistemas e
+              automações com IA, com atenção a performance, usabilidade e arquitetura sustentável.
+            </p>
+
+            <div class="hero__cta js-hero-in">
+              <a href="#projetos" class="btn btn--primary"
+                ><span data-i18n="hero.ctaPrimary">Ver projetos</span></a
+              >
+              <a
+                href="./assets/curriculo/Curriculo-Henrique.pdf"
+                class="btn btn--ghost"
+                target="_blank"
+                rel="noopener"
+              >
+                <span data-i18n="hero.ctaSecondary">Baixar currículo</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Cursores multiplayer -->
+          <div class="cursors" aria-hidden="true">
+            <div
+              class="mcursor js-mcursor"
+              style="--c: #2156f3; left: 22%; top: 30%"
+              data-from="-420,-260"
+              data-delay="0"
+              data-path="0,0 140,-60 60,90 -80,40 0,0"
+            >
+              <svg viewBox="0 0 20 22" width="18" height="20">
+                <path d="M3 2.5v15.6l4.6-4.2h7.2z" />
+              </svg>
+              <span>Henrique</span>
+            </div>
+            <div
+              class="mcursor js-mcursor mcursor--desk"
+              style="--c: #ef5533; left: 74%; top: 62%"
+              data-from="460,240"
+              data-delay="350"
+              data-path="0,0 -160,40 -60,-110 90,-60 0,0"
+            >
+              <svg viewBox="0 0 20 22" width="18" height="20">
+                <path d="M3 2.5v15.6l4.6-4.2h7.2z" />
+              </svg>
+              <span>back-end</span>
+            </div>
+            <div
+              class="mcursor js-mcursor"
+              style="--c: #1bc47d; left: 63%; top: 22%"
+              data-from="300,-320"
+              data-delay="700"
+              data-path="0,0 -120,80 40,140 120,30 0,0"
+            >
+              <svg viewBox="0 0 20 22" width="18" height="20">
+                <path d="M3 2.5v15.6l4.6-4.2h7.2z" />
+              </svg>
+              <span>front-end</span>
+            </div>
+            <div
+              class="mcursor js-mcursor mcursor--desk"
+              style="--c: #6465ed; left: 30%; top: 74%"
+              data-from="-380,300"
+              data-delay="1050"
+              data-path="0,0 120,-70 210,20 60,60 0,0"
+            >
+              <svg viewBox="0 0 20 22" width="18" height="20">
+                <path d="M3 2.5v15.6l4.6-4.2h7.2z" />
+              </svg>
+              <span>IA + RAG</span>
+            </div>
+            <div
+              class="mcursor js-mcursor mcursor--desk"
+              style="--c: #ee46d3; left: 86%; top: 38%"
+              data-from="420,-80"
+              data-delay="1400"
+              data-path="0,0 -90,110 -190,30 -60,-70 0,0"
+            >
+              <svg viewBox="0 0 20 22" width="18" height="20">
+                <path d="M3 2.5v15.6l4.6-4.2h7.2z" />
+              </svg>
+              <span>n8n</span>
+            </div>
+            <div
+              class="mcursor js-mcursor mcursor--desk mcursor--dark-label"
+              style="--c: #ffc700; left: 9%; top: 52%"
+              data-from="-300,60"
+              data-delay="1750"
+              data-path="0,0 90,-100 170,-20 70,70 0,0"
+            >
+              <svg viewBox="0 0 20 22" width="18" height="20">
+                <path d="M3 2.5v15.6l4.6-4.2h7.2z" />
+              </svg>
+              <span>Docker</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#sobre" class="scroll-cue" aria-label="Rolar até a seção Sobre">
+          <span class="scroll-cue__line"></span>
+        </a>
+      </section>
+
+      <!-- ============ MARQUEE ============ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <ul class="marquee__list">
+            <li><i class="fa-brands fa-node-js"></i>Node.js</li>
+            <li><i class="fa-brands fa-react"></i>React</li>
+            <li><i class="fa-brands fa-java"></i>Spring Boot</li>
+            <li><i class="fa-brands fa-python"></i>Python</li>
+            <li><i class="fa-brands fa-php"></i>PHP</li>
+            <li><i class="fa-brands fa-docker"></i>Docker</li>
+            <li><i class="fa-brands fa-aws"></i>AWS</li>
+            <li><i class="fa-solid fa-diagram-project"></i>n8n</li>
+            <li><i class="fa-solid fa-database"></i>MySQL</li>
+            <li><i class="fa-solid fa-robot"></i>OpenAI API</li>
+            <li><i class="fa-brands fa-figma"></i>Figma</li>
+          </ul>
+          <ul class="marquee__list">
+            <li><i class="fa-brands fa-node-js"></i>Node.js</li>
+            <li><i class="fa-brands fa-react"></i>React</li>
+            <li><i class="fa-brands fa-java"></i>Spring Boot</li>
+            <li><i class="fa-brands fa-python"></i>Python</li>
+            <li><i class="fa-brands fa-php"></i>PHP</li>
+            <li><i class="fa-brands fa-docker"></i>Docker</li>
+            <li><i class="fa-brands fa-aws"></i>AWS</li>
+            <li><i class="fa-solid fa-diagram-project"></i>n8n</li>
+            <li><i class="fa-solid fa-database"></i>MySQL</li>
+            <li><i class="fa-solid fa-robot"></i>OpenAI API</li>
+            <li><i class="fa-brands fa-figma"></i>Figma</li>
+          </ul>
         </div>
       </div>
-    </section>
 
-  </main>
+      <!-- ============ SOBRE ============ -->
+      <section class="section about" id="sobre">
+        <div class="container">
+          <header class="section-head">
+            <h2 class="section-title js-title" data-i18n="about.title">Sobre mim</h2>
+          </header>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <nav class="footer__nav" aria-label="Navegação do rodapé">
-        <a href="#sobre" data-i18n="footer.about">Sobre</a>
-        <a href="#tech" data-i18n="footer.tech">Tecnologias</a>
-        <a href="#projetos" data-i18n="footer.projects">Projetos</a>
-        <a href="#experiencia" data-i18n="footer.experience">Experiência</a>
-        <a href="#formacao" data-i18n="footer.education">Formação</a>
-        <a href="#contato" data-i18n="footer.contact">Contato</a>
-      </nav>
-      <button class="back-to-top" id="backToTop" type="button">
-        <span data-i18n="footer.top">Voltar ao topo</span> <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-      </button>
-    </div>
-    <div class="container footer__bottom">
-      <p class="footer__copy" data-i18n="footer.copyright" data-i18n-html="true">© <span id="year"></span> Henrique
-        Alves. Todos os direitos reservados.</p>
-      <p class="footer__wordmark" aria-hidden="true">henrique alves</p>
-    </div>
-  </footer>
+          <div class="about__grid">
+            <aside class="profile" aria-label="Perfil">
+              <span class="frame-label"
+                ><i class="fa-solid fa-hashtag" aria-hidden="true"></i>
+                <span data-i18n="about.profileLabel">perfil</span></span
+              >
+              <div class="profile__card">
+                <div class="profile__photo">
+                  <img
+                    src="assets/image/foto.jpeg"
+                    alt="Retrato de Henrique Alves" width="1536" height="2048"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="profile__info">
+                  <p class="profile__name">Henrique Alves</p>
+                  <p class="profile__role" data-i18n="about.role">Desenvolvedor Full-Stack</p>
+                  <p class="profile__status">
+                    <span class="status-card__dot" aria-hidden="true"></span
+                    ><span data-i18n="hero.statusTitle">Disponível para oportunidades</span>
+                  </p>
+                </div>
+                <div class="profile__links">
+                  <a
+                    href="https://www.linkedin.com/in/henriquedev15"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn"
+                    ><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i
+                  ></a>
+                  <a
+                    href="https://github.com/alves1503"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GitHub"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i
+                  ></a>
+                  <a
+                    href="./assets/curriculo/Curriculo-Henrique.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    class="profile__cv"
+                    ><i class="fa-regular fa-file-lines" aria-hidden="true"></i
+                    ><span data-i18n="about.cv">Currículo</span></a
+                  >
+                </div>
+              </div>
+            </aside>
 
-  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="assets/js/app.js" defer></script>
-  <script src="assets/js/chat-widget.js" defer></script>
-</body>
+            <div class="about__body">
+              <p class="about__lead" data-i18n="about.lead">
+                Construo produtos digitais, APIs e automações que resolvem desafios reais com
+                eficiência e escalabilidade.
+              </p>
 
+              <div class="about__text">
+                <p data-i18n="about.body1">
+                  Sou desenvolvedor Full-Stack e entrego código limpo, arquitetura robusta e
+                  interfaces intuitivas, sempre buscando resultados mensuráveis para usuários e
+                  negócios.
+                </p>
+                <p data-i18n="about.body2">
+                  Atuo em back-end, integração de sistemas, automação e inteligência artificial, com
+                  Node.js, React, PHP, Python, MySQL, Docker e n8n. Busco evolução contínua e uma
+                  visão estratégica de tecnologia, produto e entrega.
+                </p>
+              </div>
+
+              <dl class="facts">
+                <div class="facts__item">
+                  <dt data-i18n="about.factNow">Hoje</dt>
+                  <dd data-i18n="about.factNowValue">Assistente de TI na Lider Interiores</dd>
+                </div>
+                <div class="facts__item">
+                  <dt data-i18n="about.factStudy">Estudando</dt>
+                  <dd data-i18n="about.factStudyValue">
+                    Análise e Desenvolvimento de Sistemas na PUC Minas
+                  </dd>
+                </div>
+                <div class="facts__item">
+                  <dt data-i18n="about.factFocus">Foco</dt>
+                  <dd data-i18n="about.factFocusValue">Back-end, integrações e IA aplicada</dd>
+                </div>
+                <div class="facts__item">
+                  <dt data-i18n="about.factBase">Base</dt>
+                  <dd data-i18n="hero.statusPlace">Minas Gerais, Brasil</dd>
+                </div>
+              </dl>
+
+              <blockquote class="about__quote">
+                <p data-i18n="about.quote">
+                  Tudo o que fizerem, façam de todo o coração, como para o Senhor.
+                </p>
+                <cite data-i18n="about.signature">Colossenses 3:23</cite>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TECNOLOGIAS ============ -->
+      <section class="section tech" id="tech">
+        <div class="container">
+          <header class="section-head">
+            <h2 class="section-title js-title" data-i18n="tech.title">Tecnologias</h2>
+            <p class="section-sub" data-i18n="tech.subtitle">
+              Ferramentas que uso para construir aplicações modernas e seguras.
+            </p>
+          </header>
+
+          <div class="stack">
+            <div class="stack__row">
+              <div class="stack__head">
+                <h3 data-i18n="tech.backend">Back-end e dados</h3>
+                <p data-i18n="tech.backendText">APIs, regras de negócio e bancos de dados.</p>
+              </div>
+              <ul class="stack__apps">
+                <li class="app" style="--b: #5fa04e">
+                  <span class="app__icon"><i class="fa-brands fa-node-js"></i></span>Node.js
+                </li>
+                <li class="app" style="--b: #e76f00">
+                  <span class="app__icon"><i class="fa-brands fa-java"></i></span>Java
+                </li>
+                <li class="app" style="--b: #6db33f">
+                  <span class="app__icon"><i class="fa-solid fa-leaf"></i></span>Spring Boot
+                </li>
+                <li class="app" style="--b: #3776ab">
+                  <span class="app__icon"><i class="fa-brands fa-python"></i></span>Python
+                </li>
+                <li class="app" style="--b: #777bb4">
+                  <span class="app__icon"><i class="fa-brands fa-php"></i></span>PHP
+                </li>
+                <li class="app" style="--b: #00758f">
+                  <span class="app__icon"><i class="fa-solid fa-database"></i></span>SQL
+                </li>
+                <li class="app" style="--b: #47a248">
+                  <span class="app__icon"><i class="fa-solid fa-layer-group"></i></span>MongoDB
+                </li>
+              </ul>
+            </div>
+
+            <div class="stack__row">
+              <div class="stack__head">
+                <h3 data-i18n="tech.frontend">Front-end</h3>
+                <p data-i18n="tech.frontendText">Interfaces responsivas, acessíveis e rápidas.</p>
+              </div>
+              <ul class="stack__apps">
+                <li class="app" style="--b: #e34f26">
+                  <span class="app__icon"><i class="fa-brands fa-html5"></i></span>HTML5
+                </li>
+                <li class="app" style="--b: #1572b6">
+                  <span class="app__icon"><i class="fa-brands fa-css3-alt"></i></span>CSS3
+                </li>
+                <li class="app" style="--b: #d4b400">
+                  <span class="app__icon"><i class="fa-brands fa-js"></i></span>JavaScript
+                </li>
+                <li class="app" style="--b: #3178c6">
+                  <span class="app__icon app__icon--text">TS</span>TypeScript
+                </li>
+                <li class="app" style="--b: #149eca">
+                  <span class="app__icon"><i class="fa-brands fa-react"></i></span>React
+                </li>
+                <li class="app" style="--b: #7952b3">
+                  <span class="app__icon"><i class="fa-brands fa-bootstrap"></i></span>Bootstrap
+                </li>
+                <li class="app" style="--b: #06b6d4">
+                  <span class="app__icon"><i class="fa-solid fa-wind"></i></span>Tailwind CSS
+                </li>
+              </ul>
+            </div>
+
+            <div class="stack__row">
+              <div class="stack__head">
+                <h3 data-i18n="tech.cloud">Cloud, IA e ferramentas</h3>
+                <p data-i18n="tech.cloudText">
+                  Deploy, automação e o dia a dia de desenvolvimento.
+                </p>
+              </div>
+              <ul class="stack__apps">
+                <li class="app" style="--b: #2496ed">
+                  <span class="app__icon"><i class="fa-brands fa-docker"></i></span>Docker
+                </li>
+                <li class="app" style="--b: #ff9900">
+                  <span class="app__icon"><i class="fa-brands fa-aws"></i></span>AWS
+                </li>
+                <li class="app" style="--b: #ea4b71">
+                  <span class="app__icon"><i class="fa-solid fa-diagram-project"></i></span>n8n
+                </li>
+                <li class="app" style="--b: #10a37f">
+                  <span class="app__icon"><i class="fa-solid fa-robot"></i></span
+                  ><span data-i18n="tech.genai">IA generativa</span>
+                </li>
+                <li class="app" style="--b: #f05032">
+                  <span class="app__icon"><i class="fa-brands fa-git-alt"></i></span>Git e GitHub
+                </li>
+                <li class="app" style="--b: #a259ff">
+                  <span class="app__icon"><i class="fa-brands fa-figma"></i></span>Figma
+                </li>
+                <li class="app" style="--b: #ff6c37">
+                  <span class="app__icon"><i class="fa-solid fa-paper-plane"></i></span>Postman
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJETOS ============ -->
+      <section class="section projects" id="projetos">
+        <div class="container">
+          <header class="section-head">
+            <h2 class="section-title js-title" data-i18n="projects.title">Projetos selecionados</h2>
+            <p class="section-sub" data-i18n="projects.subtitle">
+              Casos reais de desenvolvimento web, back-end e experiência do usuário.
+            </p>
+          </header>
+
+          <div class="projects__grid">
+            <article class="project">
+              <a
+                class="project__media js-hover-label"
+                href="https://github.com/alves1503/crm-alves"
+                target="_blank"
+                rel="noopener noreferrer"
+                tabindex="-1"
+                aria-hidden="true"
+                data-label-key="projects.viewCode"
+              >
+                <span class="frame-label"><i class="fa-solid fa-hashtag"></i> Alves.CRM</span>
+                <span class="frame-shot"
+                  ><img src="./assets/image/inicio.png" alt="Tela do Alves.CRM: painel de atendimentos, leads e conversas via WhatsApp" width="1672" height="941" loading="lazy" decoding="async"
+                /></span>
+              </a>
+              <div class="project__body">
+                <h3 data-i18n="projects.alvesCrmTitle">
+                  Alves.CRM — Atendimento inteligente com IA
+                </h3>
+                <p data-i18n="projects.alvesCrmText">
+                  CRM web para gerenciar atendimentos, conversas via WhatsApp, leads e reuniões.
+                </p>
+                <ul class="tags">
+                  <li>Java</li>
+                  <li>Spring Boot</li>
+                  <li>React</li>
+                  <li>MySQL</li>
+                  <li>Redis</li>
+                  <li>OpenAI API</li>
+                  <li>Evolution API</li>
+                  <li>RAG</li>
+                  <li>Docker</li>
+                </ul>
+                <div class="project__links">
+                  <a
+                    href="https://github.com/alves1503/crm-alves"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i
+                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <a
+                class="project__media js-hover-label"
+                href="https://github.com/alves1503/nexchat-evolution"
+                target="_blank"
+                rel="noopener noreferrer"
+                tabindex="-1"
+                aria-hidden="true"
+                data-label-key="projects.viewCode"
+              >
+                <span class="frame-label"
+                  ><i class="fa-solid fa-hashtag"></i> nexchat-evolution</span
+                >
+                <span class="frame-shot"
+                  ><img src="./assets/image/n8n.png" alt="Fluxo no n8n do agente de IA para WhatsApp com Qwen" width="1672" height="941" loading="lazy" decoding="async"
+                /></span>
+              </a>
+              <div class="project__body">
+                <h3 data-i18n="projects.qwenN8nTitle">Agente de IA para WhatsApp — Qwen e n8n</h3>
+                <p data-i18n="projects.qwenN8nText">
+                  Laboratório experimental com Qwen 3.6 Plus, n8n, Evolution API, MySQL e RAG.
+                </p>
+                <ul class="tags">
+                  <li>Qwen 3.6 Plus</li>
+                  <li>n8n</li>
+                  <li>Evolution API</li>
+                  <li>MySQL</li>
+                  <li>RAG</li>
+                  <li>Docker</li>
+                  <li>Prompt Injection</li>
+                </ul>
+                <div class="project__links">
+                  <a
+                    href="https://github.com/alves1503/nexchat-evolution"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i
+                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <a
+                class="project__media js-hover-label"
+                href="https://github.com/alves1503/chat-product-php"
+                target="_blank"
+                rel="noopener noreferrer"
+                tabindex="-1"
+                aria-hidden="true"
+                data-label-key="projects.viewCode"
+              >
+                <span class="frame-label"
+                  ><i class="fa-solid fa-hashtag"></i> chat-product-php</span
+                >
+                <span class="frame-shot"
+                  ><img src="./assets/image/chatbot-php.png" alt="Tela do chatbot de atendimento em PHP com Gemini API" width="1672" height="941" loading="lazy" decoding="async"
+                /></span>
+              </a>
+              <div class="project__body">
+                <h3 data-i18n="projects.chatbotTitle">Chatbot inteligente para atendimento</h3>
+                <p data-i18n="projects.chatbotText">
+                  Aplicação full-stack de atendimento automatizado com chat em tempo real.
+                </p>
+                <ul class="tags">
+                  <li>PHP</li>
+                  <li>React</li>
+                  <li>MySQL</li>
+                  <li>Vite</li>
+                  <li>Swagger</li>
+                  <li>Gemini API</li>
+                  <li>Docker</li>
+                  <li>REST API</li>
+                </ul>
+                <div class="project__links">
+                  <a
+                    href="https://github.com/alves1503/chat-product-php"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i
+                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <a
+                class="project__media js-hover-label"
+                href="https://github.com/alves1503/sistema-denuncias"
+                target="_blank"
+                rel="noopener noreferrer"
+                tabindex="-1"
+                aria-hidden="true"
+                data-label-key="projects.viewCode"
+              >
+                <span class="frame-label"
+                  ><i class="fa-solid fa-hashtag"></i> sistema-denuncias</span
+                >
+                <span class="frame-shot"
+                  ><img
+                    src="./assets/image/denuncias-csharp.png"
+                    alt="Tela da plataforma de gestão de denúncias em ASP.NET Core MVC" width="1672" height="941"
+                    loading="lazy"
+                    decoding="async"
+                /></span>
+              </a>
+              <div class="project__body">
+                <h3 data-i18n="projects.complaintsTitle">Plataforma de gestão de denúncias</h3>
+                <p data-i18n="projects.complaintsText">Solução acadêmica em ASP.NET Core MVC.</p>
+                <ul class="tags">
+                  <li>C#</li>
+                  <li>ASP.NET Core</li>
+                  <li>Entity Framework</li>
+                  <li>SQL Server</li>
+                  <li>Razor</li>
+                  <li>Bootstrap</li>
+                </ul>
+                <div class="project__links">
+                  <a
+                    href="https://github.com/alves1503/sistema-denuncias"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i
+                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <a
+                class="project__media js-hover-label"
+                href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t13-g1-turma-13/codigo-fonte/HomePage/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                tabindex="-1"
+                aria-hidden="true"
+                data-label-key="projects.viewLive"
+              >
+                <span class="frame-label"
+                  ><i class="fa-solid fa-hashtag"></i> conexao-editores</span
+                >
+                <span class="frame-shot"
+                  ><img
+                    src="./assets/image/conexao-editores.png"
+                    alt="Página inicial do projeto Conexão Editores" width="1672" height="941"
+                    loading="lazy"
+                    decoding="async"
+                /></span>
+              </a>
+              <div class="project__body">
+                <h3 data-i18n="projects.editorsTitle">Conexão Editores</h3>
+                <p data-i18n="projects.editorsText">
+                  Plataforma front-end para conectar clientes e editores de vídeo.
+                </p>
+                <ul class="tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>UI/UX</li>
+                  <li>Figma</li>
+                  <li>Responsivo</li>
+                </ul>
+                <div class="project__links">
+                  <a
+                    href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t13-g1-turma-13/codigo-fonte/HomePage/index.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                    ><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+                    ><span data-i18n="projects.live">Ver ao vivo</span></a
+                  >
+                  <a
+                    href="https://github.com/alves1503/conexao-editores"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i
+                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <a
+                class="project__media js-hover-label"
+                href="https://github.com/alves1503/account"
+                target="_blank"
+                rel="noopener noreferrer"
+                tabindex="-1"
+                aria-hidden="true"
+                data-label-key="projects.viewCode"
+              >
+                <span class="frame-label"><i class="fa-solid fa-hashtag"></i> account</span>
+                <span class="frame-shot"
+                  ><img src="assets/image/node.jpg" alt="Account, simulador financeiro de terminal em Node.js" width="1672" height="941" loading="lazy" decoding="async"
+                /></span>
+              </a>
+              <div class="project__body">
+                <h3 data-i18n="projects.accountTitle">Account — Simulador financeiro</h3>
+                <p data-i18n="projects.accountText">
+                  Aplicação de terminal para simular operações bancárias.
+                </p>
+                <ul class="tags">
+                  <li>Node.js</li>
+                  <li>JavaScript</li>
+                  <li>Inquirer</li>
+                  <li>CLI</li>
+                  <li>File System</li>
+                </ul>
+                <div class="project__links">
+                  <a
+                    href="https://github.com/alves1503/account"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i
+                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Cursor-etiqueta que segue o mouse sobre os projetos -->
+        <div class="hover-label" aria-hidden="true">
+          <svg viewBox="0 0 20 22" width="18" height="20">
+            <path d="M3 2.5v15.6l4.6-4.2h7.2z" />
+          </svg>
+          <span class="js-hover-label-text">Ver código</span>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIÊNCIA ============ -->
+      <section class="section experience" id="experiencia">
+        <div class="container">
+          <header class="section-head">
+            <h2 class="section-title js-title" data-i18n="experience.title">
+              Experiência profissional
+            </h2>
+          </header>
+
+          <div class="career">
+            <article class="company">
+              <header class="company__head">
+                <span class="company__logo" aria-hidden="true">LI</span>
+                <div>
+                  <h3 class="company__name">Lider Interiores</h3>
+                  <p class="company__meta" data-i18n="experience.liderMeta">
+                    3 cargos, com crescimento interno até a área de TI
+                  </p>
+                </div>
+              </header>
+
+              <ol class="roles">
+                <li class="role role--current">
+                  <div class="role__top">
+                    <h4 data-i18n="experience.itTitle">Assistente de TI</h4>
+                    <span class="badge"
+                      ><span class="badge__dot" aria-hidden="true"></span
+                      ><span data-i18n="experience.current">Atual</span></span
+                    >
+                  </div>
+                  <p class="role__period" data-i18n="experience.itPeriod">Mar 2026 — atual</p>
+                  <p class="role__text" data-i18n="experience.itText">
+                    Desenvolvimento de aplicações web.
+                  </p>
+                  <ul class="tags">
+                    <li>PHP (MVC)</li>
+                    <li>JavaScript</li>
+                    <li>Bootstrap</li>
+                    <li>Node.js</li>
+                    <li>REST API</li>
+                    <li>RAG</li>
+                    <li>Embeddings</li>
+                  </ul>
+                </li>
+
+                <li class="role">
+                  <div class="role__top">
+                    <h4 data-i18n="experience.planningTitle">
+                      Assistente de planejamento e controle de produção
+                    </h4>
+                  </div>
+                  <p class="role__period" data-i18n="experience.planningPeriod">
+                    Out 2024 — Fev 2026
+                  </p>
+                  <p class="role__text" data-i18n="experience.planningText">
+                    Apoio ao planejamento e controle de produção.
+                  </p>
+                </li>
+
+                <li class="role">
+                  <div class="role__top">
+                    <h4 data-i18n="experience.traineeTitle">Aprendiz administrativo</h4>
+                  </div>
+                  <p class="role__period" data-i18n="experience.traineePeriod">
+                    Ago 2026 — Set 2024
+                  </p>
+                  <p class="role__text" data-i18n="experience.traineeText">
+                    Atuação como aprendiz administrativo.
+                  </p>
+                </li>
+              </ol>
+            </article>
+
+            <article class="company">
+              <header class="company__head">
+                <span class="company__logo company__logo--alt" aria-hidden="true">PUC</span>
+                <div>
+                  <h3 class="company__name">PUC Minas</h3>
+                  <p class="company__meta" data-i18n="experience.pucMeta">Monitoria acadêmica</p>
+                </div>
+              </header>
+
+              <ol class="roles">
+                <li class="role">
+                  <div class="role__top">
+                    <h4 data-i18n="experience.mentorTitle">Monitor de projeto Front-End</h4>
+                  </div>
+                  <p class="role__period" data-i18n="experience.mentorPeriod">
+                    Ago 2025 — Dez 2025
+                  </p>
+                  <p class="role__text" data-i18n="experience.mentorText">
+                    Mentoria acadêmica em engenharia de software.
+                  </p>
+                  <ul class="tags">
+                    <li>Figma</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Git</li>
+                  </ul>
+                </li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FORMAÇÃO ============ -->
+      <section class="section education" id="formacao">
+        <div class="container">
+          <header class="section-head">
+            <h2 class="section-title js-title" data-i18n="education.title">
+              Formação e aprendizado contínuo
+            </h2>
+          </header>
+
+          <div class="tabs">
+            <div class="tabs__buttons" role="tablist" aria-label="Categorias de formação">
+              <button
+                class="tab-btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="tab-grad"
+                id="tabbtn-grad"
+                data-tab="grad"
+              >
+                <span data-i18n="education.tabDegree">Graduação</span>
+              </button>
+              <button
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tab-tec"
+                id="tabbtn-tec"
+                data-tab="tec"
+                tabindex="-1"
+              >
+                <span data-i18n="education.tabTech">Certificação técnica</span>
+              </button>
+              <button
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tab-idi"
+                id="tabbtn-idi"
+                data-tab="idi"
+                tabindex="-1"
+              >
+                <span data-i18n="education.tabLang">Idiomas</span>
+              </button>
+              <button
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tab-cursos"
+                id="tabbtn-cursos"
+                data-tab="cursos"
+                tabindex="-1"
+              >
+                <span data-i18n="education.tabCourses">Cursos</span>
+              </button>
+            </div>
+
+            <div class="tabs__panels">
+              <div
+                class="tab-panel is-active"
+                id="tab-grad"
+                role="tabpanel"
+                aria-labelledby="tabbtn-grad"
+                tabindex="0"
+              >
+                <div class="edu-item edu-item--lead">
+                  <h3 data-i18n="education.degreeTitle">
+                    Graduação em Análise e Desenvolvimento de Sistemas
+                  </h3>
+                  <p class="edu-item__meta" data-i18n="education.degreeMeta">
+                    PUC Minas, 2025 a 2028
+                  </p>
+                  <p data-i18n="education.degreeText">
+                    Formação voltada a engenharia de software, estruturas de dados e desenvolvimento
+                    web.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="tab-panel"
+                id="tab-tec"
+                role="tabpanel"
+                aria-labelledby="tabbtn-tec"
+                tabindex="0"
+                hidden
+              >
+                <div class="edu-item edu-item--lead">
+                  <h3 data-i18n="education.techTitle">
+                    Formação técnica em qualificação profissional
+                  </h3>
+                  <p class="edu-item__meta" data-i18n="education.techMeta">
+                    PUC Minas, 2025 a 2026
+                  </p>
+                  <p data-i18n="education.techText">
+                    Fundamentos sólidos em lógica de programação, Front-End, Back-End, banco de
+                    dados e redes.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="tab-panel"
+                id="tab-idi"
+                role="tabpanel"
+                aria-labelledby="tabbtn-idi"
+                tabindex="0"
+                hidden
+              >
+                <div class="edu-item edu-item--lead">
+                  <h3 data-i18n="education.langTitle">Inglês — Nível básico</h3>
+                  <p class="edu-item__meta" data-i18n="education.langMeta">
+                    KNN / Knowledge Now, desde 2025
+                  </p>
+                  <p data-i18n="education.langText">Inglês em desenvolvimento.</p>
+                </div>
+              </div>
+
+              <div
+                class="tab-panel"
+                id="tab-cursos"
+                role="tabpanel"
+                aria-labelledby="tabbtn-cursos"
+                tabindex="0"
+                hidden
+              >
+                <ul class="course-list">
+                  <li class="edu-item">
+                    <h3 data-i18n="education.courseHtml">HTML5 e CSS3</h3>
+                    <p class="edu-item__meta" data-i18n="education.courseHtmlMeta">
+                      Curso em Vídeo, 2025
+                    </p>
+                  </li>
+                  <li class="edu-item">
+                    <h3 data-i18n="education.courseAlgorithms">
+                      Algoritmos e lógica de programação
+                    </h3>
+                    <p class="edu-item__meta" data-i18n="education.courseAlgorithmsMeta">
+                      Udemy, 2025
+                    </p>
+                  </li>
+                  <li class="edu-item">
+                    <h3 data-i18n="education.courseFigma">
+                      PRO FIGMA | UI DESIGN com Figma do zero ao especialista
+                    </h3>
+                    <p class="edu-item__meta" data-i18n="education.courseFigmaMeta">Udemy, 2025</p>
+                  </li>
+                  <li class="edu-item">
+                    <h3 data-i18n="education.courseGemini">Imersão IA Google Gemini</h3>
+                    <p class="edu-item__meta" data-i18n="education.courseGeminiMeta">Alura, 2025</p>
+                  </li>
+                  <li class="edu-item">
+                    <h3 data-i18n="education.courseGit">Git e GitHub do básico ao avançado</h3>
+                    <p class="edu-item__meta" data-i18n="education.courseGitMeta">Udemy, 2025</p>
+                  </li>
+                  <li class="edu-item">
+                    <h3 data-i18n="education.courseWex">WEX - End to End Engineering</h3>
+                    <p class="edu-item__meta" data-i18n="education.courseWexMeta">DIO, 2025</p>
+                  </li>
+                  <li class="edu-item">
+                    <h3 data-i18n="education.courseN8n">Santander 2025 - Automação com N8N</h3>
+                    <p class="edu-item__meta" data-i18n="education.courseN8nMeta">Udemy, 2025</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTATO ============ -->
+      <section class="section contact" id="contato">
+        <div class="contact__dots js-dots" aria-hidden="true"></div>
+        <div
+          class="mcursor mcursor--contact js-contact-cursor"
+          style="--c: #1bc47d"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 20 22" width="18" height="20">
+            <path d="M3 2.5v15.6l4.6-4.2h7.2z" />
+          </svg>
+          <span data-i18n="contact.cursor">você</span>
+        </div>
+
+        <div class="container contact__inner">
+          <header class="contact__head">
+            <h2 class="contact__title js-title" data-i18n="contact.title">
+              Vamos construir algo relevante juntos?
+            </h2>
+            <p class="section-sub" data-i18n="contact.subtitle">
+              Aberto a novos projetos, parcerias e oportunidades.
+            </p>
+          </header>
+
+          <div class="contact__grid">
+            <div class="contact__info">
+              <p data-i18n="contact.text">
+                Disponível para projetos em desenvolvimento web, automação e soluções digitais que
+                geram valor real.
+              </p>
+
+              <a href="mailto:henriquefdalves15@email.com" class="contact__email"
+                >henriquefdalves15@email.com</a
+              >
+
+              <p class="contact__place">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span data-i18n="hero.statusPlace">Minas Gerais, Brasil</span>
+              </p>
+
+              <ul class="social-row">
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/henriquedev15"
+                    class="social-link"
+                    rel="noreferrer"
+                    target="_blank"
+                    ><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/alves1503"
+                    class="social-link"
+                    rel="noreferrer"
+                    target="_blank"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/alvezns.dev/"
+                    class="social-link"
+                    rel="noreferrer"
+                    target="_blank"
+                    ><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <form class="contact__form" id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name" data-i18n="form.name">Nome</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    autocomplete="name"
+                    placeholder="Seu nome"
+                    data-i18n-attr="form.namePlaceholder"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="email" data-i18n="form.email">E-mail</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    placeholder="seu@email.com"
+                    data-i18n-attr="form.emailPlaceholder"
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="message" data-i18n="form.message">Mensagem</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Conte um pouco sobre seu projeto..."
+                  data-i18n-attr="form.messagePlaceholder"
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full">
+                <span data-i18n="form.submit">Enviar mensagem</span>
+              </button>
+              <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <nav class="footer__nav" aria-label="Navegação do rodapé">
+          <a href="#sobre" data-i18n="footer.about">Sobre</a>
+          <a href="#tech" data-i18n="footer.tech">Tecnologias</a>
+          <a href="#projetos" data-i18n="footer.projects">Projetos</a>
+          <a href="#experiencia" data-i18n="footer.experience">Experiência</a>
+          <a href="#formacao" data-i18n="footer.education">Formação</a>
+          <a href="#contato" data-i18n="footer.contact">Contato</a>
+        </nav>
+        <button class="back-to-top" id="backToTop" type="button">
+          <span data-i18n="footer.top">Voltar ao topo</span>
+          <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="container footer__bottom">
+        <p class="footer__copy" data-i18n="footer.copyright" data-i18n-html="true">
+          © <span id="year"></span> Henrique Alves. Todos os direitos reservados.
+        </p>
+        <p class="footer__wordmark" aria-hidden="true">henrique alves</p>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+    <script src="assets/js/chat-widget.js" defer></script>
+  </body>
 </html>

@@ -47,11 +47,13 @@ async function reply(req, res) {
   }
 
   try {
-    const answer = await chatService.createReply({
+    const { answer, blocked, reason } = await chatService.createReply({
       message,
-      history: normalizeHistory(req.body?.history)
+      history: normalizeHistory(req.body?.history),
+      lang: req.body?.lang === 'en' ? 'en' : 'pt'
     });
-    return res.status(200).json({ answer });
+    if (blocked) console.info('[chat] Out-of-scope request blocked', { reason });
+    return res.status(200).json({ answer, blocked });
   } catch (error) {
     console.error('[chat] Request failed', {
       status: error.status || null,

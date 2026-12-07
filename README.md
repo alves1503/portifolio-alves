@@ -44,6 +44,7 @@ Para iniciar como em produção, use `npm start`.
 | `OPENAI_API_KEY` | Sim para o chat | Sem valor | Chave privada da plataforma OpenAI. |
 | `OPENAI_MODEL` | Não | `gpt-4o-mini` | Modelo usado para gerar respostas. |
 | `PORT` | Não | `3000` | Porta HTTP; normalmente definida pelo provedor de hospedagem. |
+| `SITE_URL` | Recomendado | Host da requisição | URL pública do site (ex.: `https://seudominio.com`), usada em canonical, Open Graph, `robots.txt` e `sitemap.xml`. |
 
 Nunca publique o `.env` nem inclua chaves no HTML, JavaScript do navegador ou no histórico do Git. O `.gitignore` exclui arquivos de ambiente reais e permite versionar apenas `.env.example`.
 
