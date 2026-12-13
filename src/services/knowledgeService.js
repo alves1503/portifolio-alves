@@ -82,7 +82,11 @@ function findRelevantContext(query) {
     ranked.find((document) => document.source === 'perfil.md' && normalize(document.text).includes('desenvolvedor full-stack')),
     ranked.find((document) => document.source === 'formacao.md' && normalize(document.text).includes('analise e desenvolvimento de sistemas'))
   ].filter(Boolean) : [];
-  const projectEvidence = projectIntent ? ranked.filter((document) => document.source === 'projetos.md') : [];
+  // Todos os projetos entram, mas os mais relevantes primeiro: se o limite de caracteres
+  // cortar o contexto, saem os projetos que não têm relação com a pergunta.
+  const projectEvidence = projectIntent
+    ? ranked.filter((document) => document.source === 'projetos.md').sort((left, right) => right.score - left.score)
+    : [];
   const fallback = ranked.filter((document) => path.basename(document.source) === 'perfil.md').slice(0, 4);
   const selected = hiringEvidence.length ? hiringEvidence : projectEvidence.length ? projectEvidence : relevant.length ? relevant : fallback;
 

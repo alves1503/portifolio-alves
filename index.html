@@ -6,10 +6,15 @@
     <title>Henrique Alves — Desenvolvedor Full-Stack | Java, Node.js e IA</title>
     <meta
       name="description"
-      content="Portfólio de Henrique Alves, desenvolvedor full-stack em Minas Gerais. Projetos com Java, Spring Boot, Node.js, PHP e automações com IA (RAG, chatbots e WhatsApp)."
+      content="Portfólio de Henrique Alves, desenvolvedor full-stack em Minas Gerais. Projetos com Java, Spring Boot, Node.js, Python e IA: LLMs, RAG e assistentes de voz."
     />
     <meta name="author" content="Henrique Alves" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <!-- O servidor troca este marcador pelas metas de verificação (Google/Bing), se configuradas -->
+    <!--__SEO_VERIFICATION__-->
     <link rel="canonical" href="__SITE_URL__/" />
     <meta name="theme-color" content="#ffffff" />
 
@@ -22,19 +27,29 @@
     <meta property="og:title" content="Henrique Alves — Desenvolvedor Full-Stack" />
     <meta
       property="og:description"
-      content="Projetos com Java, Spring Boot, Node.js e automações com IA. Conheça a trajetória, os projetos e converse com o al.ai, assistente do portfólio."
+      content="Projetos com Java, Spring Boot, Node.js, Python e IA: LLMs locais, RAG, agentes e assistentes de voz. Conheça a trajetória e converse com o al.ai, assistente do portfólio."
     />
-    <meta property="og:image" content="__SITE_URL__/assets/image/foto.jpeg" />
-    <meta property="og:image:alt" content="Retrato de Henrique Alves" />
+    <meta property="og:image" content="__SITE_URL__/assets/image/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Henrique Alves, desenvolvedor full-stack: Java, Node.js, Python e IA"
+    />
     <meta property="profile:first_name" content="Henrique" />
     <meta property="profile:last_name" content="Alves" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Henrique Alves — Desenvolvedor Full-Stack" />
     <meta
       name="twitter:description"
-      content="Projetos com Java, Spring Boot, Node.js e automações com IA."
+      content="Projetos com Java, Spring Boot, Node.js, Python e IA: LLMs locais, RAG, agentes e assistentes de voz. Conheça a trajetória e converse com o al.ai, assistente do portfólio."
     />
-    <meta name="twitter:image" content="__SITE_URL__/assets/image/foto.jpeg" />
+    <meta name="twitter:image" content="__SITE_URL__/assets/image/og-cover.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Henrique Alves, desenvolvedor full-stack: Java, Node.js, Python e IA"
+    />
 
     <!-- Dados estruturados (Google rich results) -->
     <script type="application/ld+json">
@@ -42,10 +57,40 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
+            "name": "Henrique Alves",
+            "alternateName": "Henrique Alves — Desenvolvedor Full-Stack",
+            "description": "Portfólio de Henrique Alves, desenvolvedor full-stack em Minas Gerais. Projetos com Java, Spring Boot, Node.js, Python e IA: LLMs, RAG e assistentes de voz.",
+            "inLanguage": "pt-BR",
+            "publisher": {
+              "@id": "__SITE_URL__/#henrique"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "__SITE_URL__/#webpage",
+            "url": "__SITE_URL__/",
+            "name": "Henrique Alves — Desenvolvedor Full-Stack | Java, Node.js e IA",
+            "description": "Portfólio de Henrique Alves, desenvolvedor full-stack em Minas Gerais. Projetos com Java, Spring Boot, Node.js, Python e IA: LLMs, RAG e assistentes de voz.",
+            "inLanguage": "pt-BR",
+            "isPartOf": {
+              "@id": "__SITE_URL__/#website"
+            },
+            "mainEntity": {
+              "@id": "__SITE_URL__/#henrique"
+            },
+            "hasPart": {
+              "@id": "__SITE_URL__/#projetos"
+            }
+          },
+          {
             "@type": "Person",
             "@id": "__SITE_URL__/#henrique",
             "name": "Henrique Alves",
             "jobTitle": "Desenvolvedor Full-Stack",
+            "description": "Desenvolvedor Full-Stack focado em soluções web escaláveis, integrações de sistemas e automações com IA, com atenção a performance, usabilidade e arquitetura sustentável.",
             "url": "__SITE_URL__/",
             "image": "__SITE_URL__/assets/image/foto.jpeg",
             "address": {
@@ -53,19 +98,34 @@
               "addressRegion": "Minas Gerais",
               "addressCountry": "BR"
             },
-            "worksFor": { "@type": "Organization", "name": "Lider Interiores" },
-            "alumniOf": { "@type": "CollegeOrUniversity", "name": "PUC Minas" },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Lider Interiores"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "PUC Minas"
+            },
             "knowsAbout": [
               "Java",
               "Spring Boot",
               "Node.js",
-              "PHP",
+              "TypeScript",
               "JavaScript",
+              "React",
+              "PHP",
+              "Python",
+              "FastAPI",
               "C#",
               "ASP.NET Core",
               "SQL",
-              "RAG",
+              "MySQL",
+              "Docker",
+              "n8n",
               "Inteligência Artificial",
+              "LLM",
+              "RAG",
+              "Fine-tuning",
               "Desenvolvimento Web"
             ],
             "sameAs": [
@@ -75,12 +135,155 @@
             ]
           },
           {
-            "@type": "ProfilePage",
-            "@id": "__SITE_URL__/#webpage",
-            "url": "__SITE_URL__/",
-            "name": "Henrique Alves — Desenvolvedor Full-Stack",
-            "inLanguage": ["pt-BR", "en"],
-            "mainEntity": { "@id": "__SITE_URL__/#henrique" }
+            "@type": "ItemList",
+            "@id": "__SITE_URL__/#projetos",
+            "name": "Projetos selecionados",
+            "numberOfItems": 9,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Alves.CRM — Atendimento inteligente com IA",
+                  "description": "CRM web para gerenciar atendimentos, conversas via WhatsApp, leads e reuniões. Integra um agente GPT-4o mini com RAG para responder sobre serviços, qualificar leads e apoiar agendamentos, com encaminhamento para atendimento humano quando falta contexto.",
+                  "image": "__SITE_URL__/assets/image/inicio.webp",
+                  "keywords": "Java, Spring Boot, React, MySQL, Redis, OpenAI API, Evolution API, RAG, Docker",
+                  "author": {
+                    "@id": "__SITE_URL__/#henrique"
+                  },
+                  "programmingLanguage": "Java",
+                  "codeRepository": "https://github.com/alves1503/crm-alves"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "ALCHAT — Laboratório local de LLM",
+                  "description": "Chat no estilo ChatGPT que roda o Qwen3-0.6B localmente na CPU, com respostas em streaming, histórico persistente, RAG com documentos próprios e fine-tuning com SFT e LoRA. Um laboratório para entender na prática como um assistente de IA funciona por dentro.",
+                  "image": "__SITE_URL__/assets/image/alchat.webp",
+                  "keywords": "Python, Qwen3, RAG, Fine-tuning, SFT, LoRA",
+                  "author": {
+                    "@id": "__SITE_URL__/#henrique"
+                  },
+                  "programmingLanguage": "Python",
+                  "codeRepository": "https://github.com/alves1503/alchat"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "HALEN — Assistente pessoal de IA por voz",
+                  "description": "Assistente pessoal inspirado no J.A.R.V.I.S. que conversa por voz ou texto, guarda memória semântica entre conversas e executa ações no computador, como abrir programas, abas e links, sempre mediante autorização.",
+                  "image": "__SITE_URL__/assets/image/halen.webp",
+                  "keywords": "TypeScript, React, OpenAI API, Speech-to-Text, TTS, Memória semântica",
+                  "author": {
+                    "@id": "__SITE_URL__/#henrique"
+                  },
+                  "programmingLanguage": "TypeScript"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Casa Forma — Experimente móveis no seu ambiente",
+                  "description": "Aplicação web que mostra os móveis do catálogo em uma foto do ambiente do cliente para ajudar na decisão de compra. Conta com painel administrativo para fotos e produtos, API REST em FastAPI e persistência em MySQL.",
+                  "image": "__SITE_URL__/assets/image/casa-forma.webp",
+                  "keywords": "React, Python, FastAPI, MySQL, REST API",
+                  "author": {
+                    "@id": "__SITE_URL__/#henrique"
+                  },
+                  "programmingLanguage": "Python",
+                  "codeRepository": "https://github.com/alves1503/casa-forma"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Agente de IA para WhatsApp — Qwen e n8n",
+                  "description": "Laboratório experimental com Qwen 3.6 Plus, n8n, Evolution API, MySQL e RAG para consultar produtos e responder pelo WhatsApp. Explora agentes, ferramentas e testes de prompt injection; não é destinado a produção.",
+                  "image": "__SITE_URL__/assets/image/n8n.webp",
+                  "keywords": "Qwen 3.6 Plus, n8n, Evolution API, MySQL, RAG, Docker, Prompt Injection",
+                  "author": {
+                    "@id": "__SITE_URL__/#henrique"
+                  },
+                  "codeRepository": "https://github.com/alves1503/nexchat-evolution"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Chatbot inteligente para atendimento",
+                  "description": "Aplicação full-stack de atendimento automatizado com chat em tempo real, integração Gemini API, catálogo de produtos em banco de dados e documentação Swagger, com arquitetura clara e ambiente Docker.",
+                  "image": "__SITE_URL__/assets/image/chatbot-php.webp",
+                  "keywords": "PHP, React, MySQL, Vite, Swagger, Gemini API, Docker, REST API",
+                  "author": {
+                    "@id": "__SITE_URL__/#henrique"
+                  },
+                  "programmingLanguage": "PHP",
+                  "codeRepository": "https://github.com/alves1503/chat-product-php"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Plataforma de gestão de denúncias",
+                  "description": "Solução acadêmica em ASP.NET Core MVC para registro, acompanhamento e gestão de denúncias, com autenticação, controle por perfil e persistência em SQL Server via Entity Framework.",
+                  "image": "__SITE_URL__/assets/image/denuncias-csharp.webp",
+                  "keywords": "C#, ASP.NET Core, Entity Framework, SQL Server, Razor, Bootstrap",
+                  "author": {
+                    "@id": "__SITE_URL__/#henrique"
+                  },
+                  "programmingLanguage": "C#",
+                  "codeRepository": "https://github.com/alves1503/sistema-denuncias"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Conexão Editores",
+                  "description": "Plataforma front-end para conectar clientes e editores de vídeo, com interface institucional, páginas de apresentação, cadastro e login, e navegação fluida entre seções.",
+                  "image": "__SITE_URL__/assets/image/conexao-editores.webp",
+                  "keywords": "HTML, CSS, JavaScript, UI/UX, Figma, Responsivo",
+                  "author": {
+                    "@id": "__SITE_URL__/#henrique"
+                  },
+                  "programmingLanguage": ["HTML", "CSS", "JavaScript"],
+                  "codeRepository": "https://github.com/alves1503/conexao-editores",
+                  "url": "https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t13-g1-turma-13/codigo-fonte/HomePage/index.html"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Account — Simulador financeiro",
+                  "description": "Aplicação de terminal para simular operações bancárias como criação de conta, depósitos, saques e consultas de saldo, com armazenamento local em JSON.",
+                  "image": "__SITE_URL__/assets/image/account-node.webp",
+                  "keywords": "Node.js, JavaScript, Inquirer, CLI, File System",
+                  "author": {
+                    "@id": "__SITE_URL__/#henrique"
+                  },
+                  "programmingLanguage": "JavaScript",
+                  "codeRepository": "https://github.com/alves1503/account"
+                }
+              }
+            ]
           }
         ]
       }
@@ -110,10 +313,14 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
     <!-- Styles -->
-    <link rel="stylesheet" href="assets/css/styles.css" />
-    <link rel="stylesheet" href="assets/css/chat-widget.css" />
-    <link rel="icon" href="favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="favicon.png" />
+    <!-- ?v=: os assets ficam 7 dias em cache; mude a versão ao alterar CSS/JS -->
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261213-3" />
+    <link rel="stylesheet" href="assets/css/chat-widget.css?v=20261213-3" />
+    <!-- Ícones leves (o favicon.png original tem 1,5 MB); o de 48px é o que o Google mostra na busca -->
+    <link rel="icon" href="/assets/icons/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
   </head>
 
   <body>
@@ -170,7 +377,7 @@
 
     <main id="main">
       <!-- ============ HERO (canvas) ============ -->
-      <section class="hero" id="home">
+      <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="hero__grid js-grid" aria-hidden="true"></div>
 
         <div class="hero__stage">
@@ -200,13 +407,27 @@
           >
             <span class="frame-label"><i class="fa-solid fa-hashtag"></i> Alves.CRM</span>
             <div class="frame-shot">
-              <img src="assets/image/inicio.png" alt="Tela do Alves.CRM, CRM com atendimento por IA" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" />
+              <img
+                src="assets/image/inicio.webp"
+                alt="Tela do Alves.CRM, CRM com atendimento por IA"
+                width="1280"
+                height="720"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
             </div>
           </div>
 
           <div class="float-card float-card--chat js-float" data-depth="0.25" style="--rot: 3deg">
             <button type="button" class="chat-card js-open-chat">
-              <img src="assets/image/ia.jpg" alt="" width="36" height="36" class="chat-card__avatar" />
+              <img
+                src="assets/image/ia-avatar.webp"
+                alt=""
+                width="36"
+                height="36"
+                class="chat-card__avatar"
+              />
               <span class="chat-card__body">
                 <span class="chat-card__name"
                   >al.ai <small data-i18n="hero.chatNow">agora</small></span
@@ -240,7 +461,7 @@
             </p>
 
             <div class="selection js-selection">
-              <h1 class="hero__title">
+              <h1 id="hero-title" class="hero__title">
                 <span class="sr-only" data-i18n="hero.srTitle">Henrique Alves, desenvolvedor</span>
                 <span class="hero__word">full-stack.</span>
               </h1>
@@ -386,10 +607,12 @@
       </div>
 
       <!-- ============ SOBRE ============ -->
-      <section class="section about" id="sobre">
+      <section class="section about" id="sobre" aria-labelledby="about-title">
         <div class="container">
           <header class="section-head">
-            <h2 class="section-title js-title" data-i18n="about.title">Sobre mim</h2>
+            <h2 id="about-title" class="section-title js-title" data-i18n="about.title">
+              Sobre mim
+            </h2>
           </header>
 
           <div class="about__grid">
@@ -401,8 +624,10 @@
               <div class="profile__card">
                 <div class="profile__photo">
                   <img
-                    src="assets/image/foto.jpeg"
-                    alt="Retrato de Henrique Alves" width="1536" height="2048"
+                    src="assets/image/foto.webp"
+                    alt="Retrato de Henrique Alves"
+                    width="720"
+                    height="960"
                     loading="lazy"
                     decoding="async"
                   />
@@ -419,14 +644,14 @@
                   <a
                     href="https://www.linkedin.com/in/henriquedev15"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="me noreferrer"
                     aria-label="LinkedIn"
                     ><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i
                   ></a>
                   <a
                     href="https://github.com/alves1503"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="me noreferrer"
                     aria-label="GitHub"
                     ><i class="fa-brands fa-github" aria-hidden="true"></i
                   ></a>
@@ -494,10 +719,12 @@
       </section>
 
       <!-- ============ TECNOLOGIAS ============ -->
-      <section class="section tech" id="tech">
+      <section class="section tech" id="tech" aria-labelledby="tech-title">
         <div class="container">
           <header class="section-head">
-            <h2 class="section-title js-title" data-i18n="tech.title">Tecnologias</h2>
+            <h2 id="tech-title" class="section-title js-title" data-i18n="tech.title">
+              Tecnologias
+            </h2>
             <p class="section-sub" data-i18n="tech.subtitle">
               Ferramentas que uso para construir aplicações modernas e seguras.
             </p>
@@ -601,290 +828,521 @@
       </section>
 
       <!-- ============ PROJETOS ============ -->
-      <section class="section projects" id="projetos">
+      <section class="section projects" id="projetos" aria-labelledby="projects-title">
         <div class="container">
           <header class="section-head">
-            <h2 class="section-title js-title" data-i18n="projects.title">Projetos selecionados</h2>
+            <h2 id="projects-title" class="section-title js-title" data-i18n="projects.title">
+              Projetos selecionados
+            </h2>
             <p class="section-sub" data-i18n="projects.subtitle">
-              Casos reais de desenvolvimento web, back-end e experiência do usuário.
+              Casos reais que mostram minha atuação em desenvolvimento web, back-end e experiência
+              do usuário.
             </p>
           </header>
+        </div>
 
-          <div class="projects__grid">
-            <article class="project">
-              <a
-                class="project__media js-hover-label"
-                href="https://github.com/alves1503/crm-alves"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-                data-label-key="projects.viewCode"
-              >
-                <span class="frame-label"><i class="fa-solid fa-hashtag"></i> Alves.CRM</span>
-                <span class="frame-shot"
-                  ><img src="./assets/image/inicio.png" alt="Tela do Alves.CRM: painel de atendimentos, leads e conversas via WhatsApp" width="1672" height="941" loading="lazy" decoding="async"
-                /></span>
-              </a>
-              <div class="project__body">
-                <h3 data-i18n="projects.alvesCrmTitle">
-                  Alves.CRM — Atendimento inteligente com IA
-                </h3>
-                <p data-i18n="projects.alvesCrmText">
-                  CRM web para gerenciar atendimentos, conversas via WhatsApp, leads e reuniões.
-                </p>
-                <ul class="tags">
-                  <li>Java</li>
-                  <li>Spring Boot</li>
-                  <li>React</li>
-                  <li>MySQL</li>
-                  <li>Redis</li>
-                  <li>OpenAI API</li>
-                  <li>Evolution API</li>
-                  <li>RAG</li>
-                  <li>Docker</li>
-                </ul>
-                <div class="project__links">
+        <!-- Carrossel: trilho com scroll horizontal (fora do .container para sangrar até a borda) -->
+        <div
+          class="carousel js-carousel"
+          role="region"
+          aria-roledescription="carrossel"
+          aria-label="Projetos"
+        >
+          <!-- Painel que fica preso na tela enquanto a rolagem vertical move os cards -->
+          <div class="carousel__sticky js-carousel-sticky">
+            <div class="carousel__track js-carousel-track" tabindex="0">
+              <div class="carousel__slide" role="group" aria-roledescription="slide">
+                <article class="project">
                   <a
+                    class="project__media js-hover-label"
                     href="https://github.com/alves1503/crm-alves"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-link"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i
-                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-label-key="projects.viewCode"
                   >
-                </div>
+                    <span class="frame-label"><i class="fa-solid fa-hashtag"></i> Alves.CRM</span>
+                    <span class="frame-shot"
+                      ><img
+                        src="./assets/image/inicio.webp"
+                        alt="Tela do Alves.CRM: painel de atendimentos, leads e conversas via WhatsApp"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                    /></span>
+                  </a>
+                  <div class="project__body">
+                    <h3 data-i18n="projects.alvesCrmTitle">
+                      Alves.CRM — Atendimento inteligente com IA
+                    </h3>
+                    <p data-i18n="projects.alvesCrmText">
+                      CRM web para gerenciar atendimentos, conversas via WhatsApp, leads e reuniões.
+                      Integra um agente GPT-4o mini com RAG para responder sobre serviços,
+                      qualificar leads e apoiar agendamentos, com encaminhamento para atendimento
+                      humano quando falta contexto.
+                    </p>
+                    <ul class="tags">
+                      <li>Java</li>
+                      <li>Spring Boot</li>
+                      <li>React</li>
+                      <li>MySQL</li>
+                      <li>Redis</li>
+                      <li>OpenAI API</li>
+                      <li>Evolution API</li>
+                      <li>RAG</li>
+                      <li>Docker</li>
+                    </ul>
+                    <div class="project__links">
+                      <a
+                        href="https://github.com/alves1503/crm-alves"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                        ><i class="fa-brands fa-github" aria-hidden="true"></i
+                        ><span data-i18n="projects.code">Código no GitHub</span></a
+                      >
+                    </div>
+                  </div>
+                </article>
               </div>
-            </article>
 
-            <article class="project">
-              <a
-                class="project__media js-hover-label"
-                href="https://github.com/alves1503/nexchat-evolution"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-                data-label-key="projects.viewCode"
-              >
-                <span class="frame-label"
-                  ><i class="fa-solid fa-hashtag"></i> nexchat-evolution</span
-                >
-                <span class="frame-shot"
-                  ><img src="./assets/image/n8n.png" alt="Fluxo no n8n do agente de IA para WhatsApp com Qwen" width="1672" height="941" loading="lazy" decoding="async"
-                /></span>
-              </a>
-              <div class="project__body">
-                <h3 data-i18n="projects.qwenN8nTitle">Agente de IA para WhatsApp — Qwen e n8n</h3>
-                <p data-i18n="projects.qwenN8nText">
-                  Laboratório experimental com Qwen 3.6 Plus, n8n, Evolution API, MySQL e RAG.
-                </p>
-                <ul class="tags">
-                  <li>Qwen 3.6 Plus</li>
-                  <li>n8n</li>
-                  <li>Evolution API</li>
-                  <li>MySQL</li>
-                  <li>RAG</li>
-                  <li>Docker</li>
-                  <li>Prompt Injection</li>
-                </ul>
-                <div class="project__links">
+              <div class="carousel__slide" role="group" aria-roledescription="slide">
+                <article class="project">
                   <a
+                    class="project__media js-hover-label"
+                    href="https://github.com/alves1503/alchat"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-label-key="projects.viewCode"
+                  >
+                    <span class="frame-label"><i class="fa-solid fa-hashtag"></i> alchat</span>
+                    <span class="frame-shot"
+                      ><img
+                        src="./assets/image/alchat.webp"
+                        alt="Tela do ALCHAT: chat no estilo ChatGPT rodando o Qwen3-0.6B localmente, com menus de RAG, datasets e fine-tuning"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                    /></span>
+                  </a>
+                  <div class="project__body">
+                    <h3 data-i18n="projects.alchatTitle">ALCHAT — Laboratório local de LLM</h3>
+                    <p data-i18n="projects.alchatText">
+                      Chat no estilo ChatGPT que roda o Qwen3-0.6B localmente na CPU, com respostas
+                      em streaming, histórico persistente, RAG com documentos próprios e fine-tuning
+                      com SFT e LoRA. Um laboratório para entender na prática como um assistente de
+                      IA funciona por dentro.
+                    </p>
+                    <ul class="tags">
+                      <li>Python</li>
+                      <li>Qwen3</li>
+                      <li>RAG</li>
+                      <li>Fine-tuning</li>
+                      <li>SFT</li>
+                      <li>LoRA</li>
+                    </ul>
+                    <div class="project__links">
+                      <a
+                        href="https://github.com/alves1503/alchat"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                        ><i class="fa-brands fa-github" aria-hidden="true"></i
+                        ><span data-i18n="projects.code">Código no GitHub</span></a
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="carousel__slide" role="group" aria-roledescription="slide">
+                <article class="project">
+                  <div class="project__media">
+                    <span class="frame-label"><i class="fa-solid fa-hashtag"></i> halen</span>
+                    <span class="frame-shot"
+                      ><img
+                        src="./assets/image/halen.webp"
+                        alt="Tela do HALEN: assistente pessoal de IA com conversa por voz, memória semântica e ações no sistema"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                    /></span>
+                  </div>
+                  <div class="project__body">
+                    <h3 data-i18n="projects.halenTitle">
+                      HALEN — Assistente pessoal de IA por voz
+                    </h3>
+                    <p data-i18n="projects.halenText">
+                      Assistente pessoal inspirado no J.A.R.V.I.S. que conversa por voz ou texto,
+                      guarda memória semântica entre conversas e executa ações no computador, como
+                      abrir programas, abas e links, sempre mediante autorização.
+                    </p>
+                    <ul class="tags">
+                      <li>TypeScript</li>
+                      <li>React</li>
+                      <li>OpenAI API</li>
+                      <li>Speech-to-Text</li>
+                      <li>TTS</li>
+                      <li>Memória semântica</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+
+              <div class="carousel__slide" role="group" aria-roledescription="slide">
+                <article class="project">
+                  <a
+                    class="project__media js-hover-label"
+                    href="https://github.com/alves1503/casa-forma"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-label-key="projects.viewCode"
+                  >
+                    <span class="frame-label"><i class="fa-solid fa-hashtag"></i> casa-forma</span>
+                    <span class="frame-shot"
+                      ><img
+                        src="./assets/image/casa-forma.webp"
+                        alt="Tela do Casa Forma: foto de um ambiente com móveis do catálogo e painel administrativo"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                    /></span>
+                  </a>
+                  <div class="project__body">
+                    <h3 data-i18n="projects.casaFormaTitle">
+                      Casa Forma — Experimente móveis no seu ambiente
+                    </h3>
+                    <p data-i18n="projects.casaFormaText">
+                      Aplicação web que mostra os móveis do catálogo em uma foto do ambiente do
+                      cliente para ajudar na decisão de compra. Conta com painel administrativo para
+                      fotos e produtos, API REST em FastAPI e persistência em MySQL.
+                    </p>
+                    <ul class="tags">
+                      <li>React</li>
+                      <li>Python</li>
+                      <li>FastAPI</li>
+                      <li>MySQL</li>
+                      <li>REST API</li>
+                    </ul>
+                    <div class="project__links">
+                      <a
+                        href="https://github.com/alves1503/casa-forma"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                        ><i class="fa-brands fa-github" aria-hidden="true"></i
+                        ><span data-i18n="projects.code">Código no GitHub</span></a
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="carousel__slide" role="group" aria-roledescription="slide">
+                <article class="project">
+                  <a
+                    class="project__media js-hover-label"
                     href="https://github.com/alves1503/nexchat-evolution"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-link"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i
-                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-label-key="projects.viewCode"
                   >
-                </div>
+                    <span class="frame-label"
+                      ><i class="fa-solid fa-hashtag"></i> nexchat-evolution</span
+                    >
+                    <span class="frame-shot"
+                      ><img
+                        src="./assets/image/n8n.webp"
+                        alt="Fluxo no n8n do agente de IA para WhatsApp com Qwen"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                    /></span>
+                  </a>
+                  <div class="project__body">
+                    <h3 data-i18n="projects.qwenN8nTitle">
+                      Agente de IA para WhatsApp — Qwen e n8n
+                    </h3>
+                    <p data-i18n="projects.qwenN8nText">
+                      Laboratório experimental com Qwen 3.6 Plus, n8n, Evolution API, MySQL e RAG
+                      para consultar produtos e responder pelo WhatsApp. Explora agentes,
+                      ferramentas e testes de prompt injection; não é destinado a produção.
+                    </p>
+                    <ul class="tags">
+                      <li>Qwen 3.6 Plus</li>
+                      <li>n8n</li>
+                      <li>Evolution API</li>
+                      <li>MySQL</li>
+                      <li>RAG</li>
+                      <li>Docker</li>
+                      <li>Prompt Injection</li>
+                    </ul>
+                    <div class="project__links">
+                      <a
+                        href="https://github.com/alves1503/nexchat-evolution"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                        ><i class="fa-brands fa-github" aria-hidden="true"></i
+                        ><span data-i18n="projects.code">Código no GitHub</span></a
+                      >
+                    </div>
+                  </div>
+                </article>
               </div>
-            </article>
 
-            <article class="project">
-              <a
-                class="project__media js-hover-label"
-                href="https://github.com/alves1503/chat-product-php"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-                data-label-key="projects.viewCode"
-              >
-                <span class="frame-label"
-                  ><i class="fa-solid fa-hashtag"></i> chat-product-php</span
-                >
-                <span class="frame-shot"
-                  ><img src="./assets/image/chatbot-php.png" alt="Tela do chatbot de atendimento em PHP com Gemini API" width="1672" height="941" loading="lazy" decoding="async"
-                /></span>
-              </a>
-              <div class="project__body">
-                <h3 data-i18n="projects.chatbotTitle">Chatbot inteligente para atendimento</h3>
-                <p data-i18n="projects.chatbotText">
-                  Aplicação full-stack de atendimento automatizado com chat em tempo real.
-                </p>
-                <ul class="tags">
-                  <li>PHP</li>
-                  <li>React</li>
-                  <li>MySQL</li>
-                  <li>Vite</li>
-                  <li>Swagger</li>
-                  <li>Gemini API</li>
-                  <li>Docker</li>
-                  <li>REST API</li>
-                </ul>
-                <div class="project__links">
+              <div class="carousel__slide" role="group" aria-roledescription="slide">
+                <article class="project">
                   <a
+                    class="project__media js-hover-label"
                     href="https://github.com/alves1503/chat-product-php"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-link"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i
-                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-label-key="projects.viewCode"
                   >
-                </div>
+                    <span class="frame-label"
+                      ><i class="fa-solid fa-hashtag"></i> chat-product-php</span
+                    >
+                    <span class="frame-shot"
+                      ><img
+                        src="./assets/image/chatbot-php.webp"
+                        alt="Tela do chatbot de atendimento em PHP com Gemini API"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                    /></span>
+                  </a>
+                  <div class="project__body">
+                    <h3 data-i18n="projects.chatbotTitle">Chatbot inteligente para atendimento</h3>
+                    <p data-i18n="projects.chatbotText">
+                      Aplicação full-stack de atendimento automatizado com chat em tempo real,
+                      integração Gemini API, catálogo de produtos em banco de dados e documentação
+                      Swagger, com arquitetura clara e ambiente Docker.
+                    </p>
+                    <ul class="tags">
+                      <li>PHP</li>
+                      <li>React</li>
+                      <li>MySQL</li>
+                      <li>Vite</li>
+                      <li>Swagger</li>
+                      <li>Gemini API</li>
+                      <li>Docker</li>
+                      <li>REST API</li>
+                    </ul>
+                    <div class="project__links">
+                      <a
+                        href="https://github.com/alves1503/chat-product-php"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                        ><i class="fa-brands fa-github" aria-hidden="true"></i
+                        ><span data-i18n="projects.code">Código no GitHub</span></a
+                      >
+                    </div>
+                  </div>
+                </article>
               </div>
-            </article>
 
-            <article class="project">
-              <a
-                class="project__media js-hover-label"
-                href="https://github.com/alves1503/sistema-denuncias"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-                data-label-key="projects.viewCode"
-              >
-                <span class="frame-label"
-                  ><i class="fa-solid fa-hashtag"></i> sistema-denuncias</span
-                >
-                <span class="frame-shot"
-                  ><img
-                    src="./assets/image/denuncias-csharp.png"
-                    alt="Tela da plataforma de gestão de denúncias em ASP.NET Core MVC" width="1672" height="941"
-                    loading="lazy"
-                    decoding="async"
-                /></span>
-              </a>
-              <div class="project__body">
-                <h3 data-i18n="projects.complaintsTitle">Plataforma de gestão de denúncias</h3>
-                <p data-i18n="projects.complaintsText">Solução acadêmica em ASP.NET Core MVC.</p>
-                <ul class="tags">
-                  <li>C#</li>
-                  <li>ASP.NET Core</li>
-                  <li>Entity Framework</li>
-                  <li>SQL Server</li>
-                  <li>Razor</li>
-                  <li>Bootstrap</li>
-                </ul>
-                <div class="project__links">
+              <div class="carousel__slide" role="group" aria-roledescription="slide">
+                <article class="project">
                   <a
+                    class="project__media js-hover-label"
                     href="https://github.com/alves1503/sistema-denuncias"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-link"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i
-                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-label-key="projects.viewCode"
                   >
-                </div>
+                    <span class="frame-label"
+                      ><i class="fa-solid fa-hashtag"></i> sistema-denuncias</span
+                    >
+                    <span class="frame-shot"
+                      ><img
+                        src="./assets/image/denuncias-csharp.webp"
+                        alt="Tela da plataforma de gestão de denúncias em ASP.NET Core MVC"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                    /></span>
+                  </a>
+                  <div class="project__body">
+                    <h3 data-i18n="projects.complaintsTitle">Plataforma de gestão de denúncias</h3>
+                    <p data-i18n="projects.complaintsText">
+                      Solução acadêmica em ASP.NET Core MVC para registro, acompanhamento e gestão
+                      de denúncias, com autenticação, controle por perfil e persistência em SQL
+                      Server via Entity Framework.
+                    </p>
+                    <ul class="tags">
+                      <li>C#</li>
+                      <li>ASP.NET Core</li>
+                      <li>Entity Framework</li>
+                      <li>SQL Server</li>
+                      <li>Razor</li>
+                      <li>Bootstrap</li>
+                    </ul>
+                    <div class="project__links">
+                      <a
+                        href="https://github.com/alves1503/sistema-denuncias"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                        ><i class="fa-brands fa-github" aria-hidden="true"></i
+                        ><span data-i18n="projects.code">Código no GitHub</span></a
+                      >
+                    </div>
+                  </div>
+                </article>
               </div>
-            </article>
 
-            <article class="project">
-              <a
-                class="project__media js-hover-label"
-                href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t13-g1-turma-13/codigo-fonte/HomePage/index.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-                data-label-key="projects.viewLive"
-              >
-                <span class="frame-label"
-                  ><i class="fa-solid fa-hashtag"></i> conexao-editores</span
-                >
-                <span class="frame-shot"
-                  ><img
-                    src="./assets/image/conexao-editores.png"
-                    alt="Página inicial do projeto Conexão Editores" width="1672" height="941"
-                    loading="lazy"
-                    decoding="async"
-                /></span>
-              </a>
-              <div class="project__body">
-                <h3 data-i18n="projects.editorsTitle">Conexão Editores</h3>
-                <p data-i18n="projects.editorsText">
-                  Plataforma front-end para conectar clientes e editores de vídeo.
-                </p>
-                <ul class="tags">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                  <li>UI/UX</li>
-                  <li>Figma</li>
-                  <li>Responsivo</li>
-                </ul>
-                <div class="project__links">
+              <div class="carousel__slide" role="group" aria-roledescription="slide">
+                <article class="project">
                   <a
+                    class="project__media js-hover-label"
                     href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t13-g1-turma-13/codigo-fonte/HomePage/index.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-link"
-                    ><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
-                    ><span data-i18n="projects.live">Ver ao vivo</span></a
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-label-key="projects.viewLive"
                   >
-                  <a
-                    href="https://github.com/alves1503/conexao-editores"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-link"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i
-                    ><span data-i18n="projects.code">Código no GitHub</span></a
-                  >
-                </div>
+                    <span class="frame-label"
+                      ><i class="fa-solid fa-hashtag"></i> conexao-editores</span
+                    >
+                    <span class="frame-shot"
+                      ><img
+                        src="./assets/image/conexao-editores.webp"
+                        alt="Página inicial do projeto Conexão Editores"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                    /></span>
+                  </a>
+                  <div class="project__body">
+                    <h3 data-i18n="projects.editorsTitle">Conexão Editores</h3>
+                    <p data-i18n="projects.editorsText">
+                      Plataforma front-end para conectar clientes e editores de vídeo, com interface
+                      institucional, páginas de apresentação, cadastro e login, e navegação fluida
+                      entre seções.
+                    </p>
+                    <ul class="tags">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                      <li>JavaScript</li>
+                      <li>UI/UX</li>
+                      <li>Figma</li>
+                      <li>Responsivo</li>
+                    </ul>
+                    <div class="project__links">
+                      <a
+                        href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t13-g1-turma-13/codigo-fonte/HomePage/index.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                        ><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+                        ><span data-i18n="projects.live">Ver ao vivo</span></a
+                      >
+                      <a
+                        href="https://github.com/alves1503/conexao-editores"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                        ><i class="fa-brands fa-github" aria-hidden="true"></i
+                        ><span data-i18n="projects.code">Código no GitHub</span></a
+                      >
+                    </div>
+                  </div>
+                </article>
               </div>
-            </article>
 
-            <article class="project">
-              <a
-                class="project__media js-hover-label"
-                href="https://github.com/alves1503/account"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-                data-label-key="projects.viewCode"
-              >
-                <span class="frame-label"><i class="fa-solid fa-hashtag"></i> account</span>
-                <span class="frame-shot"
-                  ><img src="assets/image/node.jpg" alt="Account, simulador financeiro de terminal em Node.js" width="1672" height="941" loading="lazy" decoding="async"
-                /></span>
-              </a>
-              <div class="project__body">
-                <h3 data-i18n="projects.accountTitle">Account — Simulador financeiro</h3>
-                <p data-i18n="projects.accountText">
-                  Aplicação de terminal para simular operações bancárias.
-                </p>
-                <ul class="tags">
-                  <li>Node.js</li>
-                  <li>JavaScript</li>
-                  <li>Inquirer</li>
-                  <li>CLI</li>
-                  <li>File System</li>
-                </ul>
-                <div class="project__links">
+              <div class="carousel__slide" role="group" aria-roledescription="slide">
+                <article class="project">
                   <a
+                    class="project__media js-hover-label"
                     href="https://github.com/alves1503/account"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-link"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i
-                    ><span data-i18n="projects.code">Código no GitHub</span></a
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-label-key="projects.viewCode"
                   >
+                    <span class="frame-label"><i class="fa-solid fa-hashtag"></i> account</span>
+                    <span class="frame-shot"
+                      ><img
+                        src="assets/image/account-node.webp"
+                        alt="Account, simulador financeiro de terminal em Node.js"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                    /></span>
+                  </a>
+                  <div class="project__body">
+                    <h3 data-i18n="projects.accountTitle">Account — Simulador financeiro</h3>
+                    <p data-i18n="projects.accountText">
+                      Aplicação de terminal para simular operações bancárias como criação de conta,
+                      depósitos, saques e consultas de saldo, com armazenamento local em JSON.
+                    </p>
+                    <ul class="tags">
+                      <li>Node.js</li>
+                      <li>JavaScript</li>
+                      <li>Inquirer</li>
+                      <li>CLI</li>
+                      <li>File System</li>
+                    </ul>
+                    <div class="project__links">
+                      <a
+                        href="https://github.com/alves1503/account"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link"
+                        ><i class="fa-brands fa-github" aria-hidden="true"></i
+                        ><span data-i18n="projects.code">Código no GitHub</span></a
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="container">
+              <div class="carousel__nav">
+                <div class="carousel__dots js-carousel-dots"></div>
+                <div class="carousel__arrows">
+                  <button
+                    type="button"
+                    class="carousel__btn carousel__btn--prev js-carousel-prev"
+                    aria-label="Projeto anterior"
+                  >
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="carousel__btn carousel__btn--next js-carousel-next"
+                    aria-label="Próximo projeto"
+                  >
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </button>
                 </div>
               </div>
-            </article>
+            </div>
           </div>
         </div>
 
@@ -898,10 +1356,10 @@
       </section>
 
       <!-- ============ EXPERIÊNCIA ============ -->
-      <section class="section experience" id="experiencia">
+      <section class="section experience" id="experiencia" aria-labelledby="experience-title">
         <div class="container">
           <header class="section-head">
-            <h2 class="section-title js-title" data-i18n="experience.title">
+            <h2 id="experience-title" class="section-title js-title" data-i18n="experience.title">
               Experiência profissional
             </h2>
           </header>
@@ -929,7 +1387,10 @@
                   </div>
                   <p class="role__period" data-i18n="experience.itPeriod">Mar 2026 — atual</p>
                   <p class="role__text" data-i18n="experience.itText">
-                    Desenvolvimento de aplicações web.
+                    Desenvolvimento de aplicações web com PHP (MVC), HTML, CSS, JavaScript e
+                    Bootstrap, além de APIs REST e integrações Node.js. Implantação de soluções de
+                    IA, incluindo chatbots com RAG, embeddings e integração a bancos de dados para
+                    automação de processos.
                   </p>
                   <ul class="tags">
                     <li>PHP (MVC)</li>
@@ -952,7 +1413,8 @@
                     Out 2024 — Fev 2026
                   </p>
                   <p class="role__text" data-i18n="experience.planningText">
-                    Apoio ao planejamento e controle de produção.
+                    Apoio ao planejamento e controle de produção com relatórios, análise de dados,
+                    monitoramento de ordens e suporte à otimização de processos.
                   </p>
                 </li>
 
@@ -964,7 +1426,8 @@
                     Ago 2026 — Set 2024
                   </p>
                   <p class="role__text" data-i18n="experience.traineeText">
-                    Atuação como aprendiz administrativo.
+                    Atuação como aprendiz administrativo, desenvolvendo organização, comunicação,
+                    trabalho em equipe e apoio às rotinas administrativas da empresa.
                   </p>
                 </li>
               </ol>
@@ -988,7 +1451,9 @@
                     Ago 2025 — Dez 2025
                   </p>
                   <p class="role__text" data-i18n="experience.mentorText">
-                    Mentoria acadêmica em engenharia de software.
+                    Mentoria acadêmica em engenharia de software, lógica, algoritmos e
+                    desenvolvimento web. Atuei em orientações práticas com Figma, HTML, CSS,
+                    JavaScript e Git.
                   </p>
                   <ul class="tags">
                     <li>Figma</li>
@@ -1005,10 +1470,10 @@
       </section>
 
       <!-- ============ FORMAÇÃO ============ -->
-      <section class="section education" id="formacao">
+      <section class="section education" id="formacao" aria-labelledby="education-title">
         <div class="container">
           <header class="section-head">
-            <h2 class="section-title js-title" data-i18n="education.title">
+            <h2 id="education-title" class="section-title js-title" data-i18n="education.title">
               Formação e aprendizado contínuo
             </h2>
           </header>
@@ -1073,7 +1538,7 @@
                     Graduação em Análise e Desenvolvimento de Sistemas
                   </h3>
                   <p class="edu-item__meta" data-i18n="education.degreeMeta">
-                    PUC Minas, 2025 a 2028
+                    Pontifícia Universidade Católica de Minas Gerais, 2025 a 2028
                   </p>
                   <p data-i18n="education.degreeText">
                     Formação voltada a engenharia de software, estruturas de dados e desenvolvimento
@@ -1095,7 +1560,7 @@
                     Formação técnica em qualificação profissional
                   </h3>
                   <p class="edu-item__meta" data-i18n="education.techMeta">
-                    PUC Minas, 2025 a 2026
+                    Pontifícia Universidade Católica de Minas Gerais, 2025 a 2026
                   </p>
                   <p data-i18n="education.techText">
                     Fundamentos sólidos em lógica de programação, Front-End, Back-End, banco de
@@ -1117,7 +1582,10 @@
                   <p class="edu-item__meta" data-i18n="education.langMeta">
                     KNN / Knowledge Now, desde 2025
                   </p>
-                  <p data-i18n="education.langText">Inglês em desenvolvimento.</p>
+                  <p data-i18n="education.langText">
+                    Inglês em desenvolvimento, com capacidade para leitura de documentação técnica e
+                    compreensão de conteúdos de tecnologia.
+                  </p>
                 </div>
               </div>
 
@@ -1174,7 +1642,7 @@
       </section>
 
       <!-- ============ CONTATO ============ -->
-      <section class="section contact" id="contato">
+      <section class="section contact" id="contato" aria-labelledby="contact-title">
         <div class="contact__dots js-dots" aria-hidden="true"></div>
         <div
           class="mcursor mcursor--contact js-contact-cursor"
@@ -1189,7 +1657,7 @@
 
         <div class="container contact__inner">
           <header class="contact__head">
-            <h2 class="contact__title js-title" data-i18n="contact.title">
+            <h2 id="contact-title" class="contact__title js-title" data-i18n="contact.title">
               Vamos construir algo relevante juntos?
             </h2>
             <p class="section-sub" data-i18n="contact.subtitle">
@@ -1204,7 +1672,7 @@
                 geram valor real.
               </p>
 
-              <a href="mailto:henriquefdalves15@email.com" class="contact__email"
+              <a href="mailto:henriquefdalves15@gmail.com" class="contact__email"
                 >henriquefdalves15@email.com</a
               >
 
@@ -1218,7 +1686,7 @@
                   <a
                     href="https://www.linkedin.com/in/henriquedev15"
                     class="social-link"
-                    rel="noreferrer"
+                    rel="me noreferrer"
                     target="_blank"
                     ><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a
                   >
@@ -1227,7 +1695,7 @@
                   <a
                     href="https://github.com/alves1503"
                     class="social-link"
-                    rel="noreferrer"
+                    rel="me noreferrer"
                     target="_blank"
                     ><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a
                   >
@@ -1236,7 +1704,7 @@
                   <a
                     href="https://www.instagram.com/alvezns.dev/"
                     class="social-link"
-                    rel="noreferrer"
+                    rel="me noreferrer"
                     target="_blank"
                     ><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a
                   >
@@ -1317,7 +1785,7 @@
     </footer>
 
     <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
-    <script src="assets/js/app.js" defer></script>
-    <script src="assets/js/chat-widget.js" defer></script>
+    <script src="assets/js/app.js?v=20261213-3" defer></script>
+    <script src="assets/js/chat-widget.js?v=20261213-3" defer></script>
   </body>
 </html>

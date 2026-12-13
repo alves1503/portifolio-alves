@@ -8,7 +8,7 @@
 const translations = {
   pt: {
     title: 'Henrique Alves — Desenvolvedor Full-Stack | Java, Node.js e IA',
-    metaDescription: 'Portfólio de Henrique Alves, desenvolvedor full-stack em Minas Gerais. Projetos com Java, Spring Boot, Node.js, PHP e automações com IA (RAG, chatbots e WhatsApp).',
+    metaDescription: 'Portfólio de Henrique Alves, desenvolvedor full-stack em Minas Gerais. Projetos com Java, Spring Boot, Node.js, Python e IA: LLMs, RAG e assistentes de voz.',
     'a11y.skip': 'Pular para o conteúdo',
     'nav.about': 'Sobre',
     'nav.tech': 'Tecnologias',
@@ -68,6 +68,18 @@ const translations = {
     'projects.editorsText': 'Plataforma front-end para conectar clientes e editores de vídeo, com interface institucional, páginas de apresentação, cadastro e login, e navegação fluida entre seções.',
     'projects.accountTitle': 'Account — Simulador financeiro',
     'projects.accountText': 'Aplicação de terminal para simular operações bancárias como criação de conta, depósitos, saques e consultas de saldo, com armazenamento local em JSON.',
+    'projects.alchatTitle': 'ALCHAT — Laboratório local de LLM',
+    'projects.alchatText': 'Chat no estilo ChatGPT que roda o Qwen3-0.6B localmente na CPU, com respostas em streaming, histórico persistente, RAG com documentos próprios e fine-tuning com SFT e LoRA. Um laboratório para entender na prática como um assistente de IA funciona por dentro.',
+    'projects.halenTitle': 'HALEN — Assistente pessoal de IA por voz',
+    'projects.halenText': 'Assistente pessoal inspirado no J.A.R.V.I.S. que conversa por voz ou texto, guarda memória semântica entre conversas e executa ações no computador, como abrir programas, abas e links, sempre mediante autorização.',
+    'projects.casaFormaTitle': 'Casa Forma — Experimente móveis no seu ambiente',
+    'projects.casaFormaText': 'Aplicação web que mostra os móveis do catálogo em uma foto do ambiente do cliente para ajudar na decisão de compra. Conta com painel administrativo para fotos e produtos, API REST em FastAPI e persistência em MySQL.',
+    'projects.carousel': 'carrossel',
+    'projects.carouselLabel': 'Projetos',
+    'projects.prev': 'Projeto anterior',
+    'projects.next': 'Próximo projeto',
+    'projects.goTo': 'Ir para',
+    'projects.slideOf': 'de',
     'experience.title': 'Experiência profissional',
     'experience.current': 'Atual',
     'experience.liderMeta': '3 cargos, com crescimento interno até a área de TI',
@@ -140,7 +152,7 @@ const translations = {
   },
   en: {
     title: 'Henrique Alves — Full-Stack Developer | Java, Node.js & AI',
-    metaDescription: 'Portfolio of Henrique Alves, a full-stack developer based in Minas Gerais, Brazil. Projects with Java, Spring Boot, Node.js, PHP and AI automation (RAG, chatbots and WhatsApp).',
+    metaDescription: 'Portfolio of Henrique Alves, a full-stack developer in Minas Gerais, Brazil. Projects with Java, Spring Boot, Node.js, Python and AI: LLMs, RAG and voice assistants.',
     'a11y.skip': 'Skip to content',
     'nav.about': 'About',
     'nav.tech': 'Technologies',
@@ -200,6 +212,18 @@ const translations = {
     'projects.editorsText': 'Front-end platform that connects clients and video editors, with an institutional interface, presentation pages, sign-up and login, and smooth navigation between sections.',
     'projects.accountTitle': 'Account — Financial simulator',
     'projects.accountText': 'Command-line app that simulates banking operations such as account creation, deposits, withdrawals and balance checks, using local JSON storage.',
+    'projects.alchatTitle': 'ALCHAT — Local LLM lab',
+    'projects.alchatText': 'ChatGPT-style chat that runs Qwen3-0.6B locally on the CPU, with streaming responses, persistent history, RAG over your own documents and fine-tuning with SFT and LoRA. A hands-on lab for understanding how an AI assistant works under the hood.',
+    'projects.halenTitle': 'HALEN — Voice-driven personal AI assistant',
+    'projects.halenText': 'Personal assistant inspired by J.A.R.V.I.S. that talks by voice or text, keeps semantic memory across conversations and performs actions on the computer, such as opening programs, tabs and links, always with the user’s permission.',
+    'projects.casaFormaTitle': 'Casa Forma — Try furniture in your own space',
+    'projects.casaFormaText': 'Web app that shows catalog furniture in a photo of the customer’s own room to help with the buying decision. It includes an admin panel for photos and products, a FastAPI REST API and MySQL persistence.',
+    'projects.carousel': 'carousel',
+    'projects.carouselLabel': 'Projects',
+    'projects.prev': 'Previous project',
+    'projects.next': 'Next project',
+    'projects.goTo': 'Go to',
+    'projects.slideOf': 'of',
     'experience.title': 'Professional experience',
     'experience.current': 'Current',
     'experience.liderMeta': '3 roles, growing internally into the IT team',
@@ -292,6 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTitleReveal();
   initHero();
   initProjectHoverLabel();
+  initProjectsCarousel();
   initContactCanvas();
   initTabs();
   initContactForm();
@@ -970,6 +995,392 @@ function initProjectHoverLabel() {
 
   // Esconde ao rolar com a roda sem mover o mouse
   window.addEventListener('scroll', () => label.classList.remove('is-visible'), { passive: true });
+}
+
+/* --------------------------------------------------------------------
+   PROJETOS — CARROSSEL
+   Dois modos, escolhidos conforme o dispositivo (e refeitos ao redimensionar):
+   - preso (desktop com mouse/trackpad): o painel fica fixo na tela e a rolagem
+     vertical da página move os cards na horizontal;
+   - nativo (celular, telas baixas, movimento reduzido): trilho com scroll
+     horizontal e snap, arrastável com o dedo ou o mouse.
+   Nos dois, setas e pontos de paginação levam ao card escolhido.
+   -------------------------------------------------------------------- */
+function initProjectsCarousel() {
+  const carousel = document.querySelector('.js-carousel');
+  if (!carousel) return;
+
+  const sticky = carousel.querySelector('.js-carousel-sticky');
+  const track = carousel.querySelector('.js-carousel-track');
+  const slides = track ? [...track.querySelectorAll('.carousel__slide')] : [];
+  const images = slides.map((slide) => slide.querySelector('img'));
+  const dotsBox = carousel.querySelector('.js-carousel-dots');
+  const prevBtn = carousel.querySelector('.js-carousel-prev');
+  const nextBtn = carousel.querySelector('.js-carousel-next');
+  const hoverLabel = document.querySelector('.hover-label');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (!sticky || !slides.length) return;
+
+  // Modo preso: pixels de avanço horizontal para cada pixel rolado na vertical
+  const PIN_SPEED = 1.35;
+
+  let pinned = false;
+  let stickyTop = 0; // distância do painel preso ao topo da tela (altura do header)
+  let maxX = 0; // deslocamento horizontal máximo
+  let x = 0; // deslocamento horizontal atual
+  let stops = []; // deslocamentos de parada, um por ponto da paginação
+  let boxes = []; // { left, width } de cada slide dentro do trilho
+  let active = -1;
+  let pending = null; // ponto de destino de uma navegação (seta/ponto) em andamento
+  let animId = null;
+  let frameId = null;
+  let measureId = null;
+  let isNear = false; // carrossel perto da tela: libera o carregamento das imagens
+
+  slides.forEach((slide, i) => slide.style.setProperty('--i', Math.min(i, 4)));
+
+  const shouldPin = () =>
+    !prefersReducedMotion && finePointer.matches && window.innerWidth >= 1000 && window.innerHeight >= 720;
+
+  const nearestStop = (value) =>
+    stops.reduce((best, stop, i) => (Math.abs(stop - value) < Math.abs(stops[best] - value) ? i : best), 0);
+
+  /** Deslocamento horizontal: no modo preso vem da rolagem da página; no nativo, do trilho. */
+  function readX() {
+    if (!pinned) return track.scrollLeft;
+    const traveled = stickyTop - carousel.getBoundingClientRect().top;
+    return clamp(traveled * PIN_SPEED, 0, maxX);
+  }
+
+  /** Posição de rolagem da página que mostra o deslocamento x no modo preso. */
+  const pageYFor = (offset) =>
+    window.scrollY + carousel.getBoundingClientRect().top - stickyTop + offset / PIN_SPEED;
+
+  function measure() {
+    measureId = null;
+    const pin = shouldPin();
+    if (pin !== pinned) {
+      cancelAnimation();
+      track.scrollLeft = 0;
+      pinned = pin;
+      carousel.classList.toggle('carousel--pinned', pinned);
+      track.style.transform = '';
+      carousel.style.height = '';
+    }
+
+    boxes = slides.map((slide) => ({ left: slide.offsetLeft, width: slide.offsetWidth }));
+    const origin = slides[0].offsetLeft; // = padding do trilho (alinha com o .container)
+    const last = boxes[boxes.length - 1];
+
+    if (pinned) {
+      maxX = Math.max(0, last.left + last.width + origin - track.clientWidth);
+      stickyTop = parseFloat(getComputedStyle(sticky).top) || 0;
+      // Altura = painel + percurso: o painel fica preso enquanto a página rola essa distância
+      carousel.style.height = `${Math.round(sticky.offsetHeight + maxX / PIN_SPEED)}px`;
+    } else {
+      maxX = track.scrollWidth - track.clientWidth;
+    }
+
+    // Os últimos slides param todos no fim do trilho: viram um único ponto
+    stops = [];
+    boxes.forEach((box) => {
+      const stop = clamp(box.left - origin, 0, maxX);
+      if (!stops.length || stop - stops[stops.length - 1] > 2) stops.push(stop);
+    });
+
+    if (dotsBox.children.length !== stops.length) buildDots();
+    render();
+  }
+
+  const scheduleMeasure = () => {
+    if (!measureId) measureId = requestAnimationFrame(measure);
+  };
+
+  const scheduleRender = () => {
+    if (!frameId) frameId = requestAnimationFrame(render);
+  };
+
+  function buildDots() {
+    dotsBox.replaceChildren(
+      ...stops.map((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel__dot';
+        dot.addEventListener('click', () => goTo(i));
+        return dot;
+      })
+    );
+    active = -1;
+    applyLabels();
+  }
+
+  /** Move o trilho (modo preso) e atualiza efeitos, ponto ativo e setas. */
+  function render() {
+    frameId = null;
+    x = readX();
+    const view = track.clientWidth;
+    if (pinned) track.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0)`;
+
+    boxes.forEach((box, i) => {
+      const left = box.left - x;
+      const seen = clamp((Math.min(left + box.width, view) - Math.max(left, 0)) / box.width, 0, 1);
+      const shift = clamp((left + box.width / 2 - view / 2) / view, -1, 1);
+      slides[i].style.setProperty('--v', (seen * seen * (3 - 2 * seen)).toFixed(3));
+      slides[i].style.setProperty('--ox', `${(50 + shift * 50).toFixed(1)}%`);
+
+      // Imagens "fora da tela" no eixo X: carrega as próximas antes de chegarem
+      const img = images[i];
+      if (isNear && img && img.loading === 'lazy' && left < view * 1.6) img.loading = 'eager';
+    });
+
+    if (pinned && pending !== null && Math.abs(x - stops[pending]) < 2) pending = null;
+
+    const index = nearestStop(x);
+    if (index !== active) {
+      active = index;
+      [...dotsBox.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+    }
+    prevBtn.setAttribute('aria-disabled', String(x <= 2));
+    nextBtn.setAttribute('aria-disabled', String(x >= maxX - 2));
+  }
+
+  /* ---- Navegação (setas e pontos) ----
+     Modo preso: rola a página até a altura que mostra o card.
+     Modo nativo: anima o scrollLeft do trilho. Durante a animação o snap fica desligado
+     (.is-animating) e só é religado com o trilho parado numa posição de snap; religar
+     no meio do caminho faz o navegador "puxar" o trilho para o slide mais próximo. */
+  function stopAnimation() {
+    if (animId) cancelAnimationFrame(animId);
+    animId = null;
+  }
+
+  function finishAnimation() {
+    animId = null;
+    pending = null;
+    track.classList.remove('is-animating');
+  }
+
+  // O usuário assumiu o controle (toque, trackpad): o scroll nativo e o snap seguem dali
+  function cancelAnimation() {
+    stopAnimation();
+    finishAnimation();
+  }
+
+  function scrollTrackTo(target) {
+    stopAnimation();
+    const from = track.scrollLeft;
+    const distance = target - from;
+
+    if (prefersReducedMotion || Math.abs(distance) < 1) {
+      track.scrollLeft = target;
+      finishAnimation();
+      return;
+    }
+
+    const duration = clamp(Math.abs(distance) * 0.8, 450, 900);
+    const startTime = performance.now();
+    track.classList.add('is-animating');
+
+    const step = (now) => {
+      const k = Math.min((now - startTime) / duration, 1);
+      track.scrollLeft = from + distance * (1 - Math.pow(1 - k, 4));
+      if (k < 1) animId = requestAnimationFrame(step);
+      else finishAnimation();
+    };
+    animId = requestAnimationFrame(step);
+  }
+
+  function scrollPageTo(top) {
+    if (lenis) lenis.scrollTo(top, { duration: 1.1 });
+    else window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  function goTo(index) {
+    const i = clamp(index, 0, stops.length - 1);
+    pending = i;
+    if (pinned) scrollPageTo(pageYFor(stops[i]));
+    else scrollTrackTo(stops[i]);
+  }
+
+  // Próximo/anterior a partir do destino em andamento (cliques rápidos acumulam)
+  function move(direction) {
+    const from = pending !== null ? stops[pending] : x;
+    let target = direction > 0 ? stops.length - 1 : 0;
+    if (direction > 0) {
+      const next = stops.findIndex((stop) => stop > from + 2);
+      if (next !== -1) target = next;
+    } else {
+      for (let i = stops.length - 1; i >= 0; i--) {
+        if (stops[i] < from - 2) {
+          target = i;
+          break;
+        }
+      }
+    }
+    goTo(target);
+  }
+
+  prevBtn.addEventListener('click', () => move(-1));
+  nextBtn.addEventListener('click', () => move(1));
+
+  /* ---- Arraste com o mouse (modo nativo; no toque o scroll nativo já resolve) ---- */
+  let drag = null;
+  let blockClick = false;
+
+  track.addEventListener('pointerdown', (e) => {
+    blockClick = false;
+    if (pinned || e.pointerType !== 'mouse' || e.button !== 0) return;
+    // Congela uma animação em andamento onde está (o snap continua desligado)
+    stopAnimation();
+    pending = null;
+    drag = { id: e.pointerId, x: e.clientX, from: track.scrollLeft, moved: false };
+  });
+
+  track.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return; // abaixo disso é clique, não arraste
+      drag.moved = true;
+      track.setPointerCapture(drag.id);
+      track.classList.add('is-dragging');
+      window.getSelection()?.removeAllRanges();
+      if (hoverLabel) hoverLabel.classList.remove('is-visible');
+    }
+    track.scrollLeft = drag.from - dx;
+  });
+
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { from, moved } = drag;
+    drag = null;
+
+    if (!moved) {
+      // Clique durante uma animação: termina o caminho até o slide mais próximo
+      if (track.classList.contains('is-animating')) goTo(nearestStop(track.scrollLeft));
+      return;
+    }
+
+    blockClick = e.type === 'pointerup'; // soltar após arrastar não abre o link
+
+    // Um arraste curto já avança um slide na direção do gesto
+    const dragged = track.scrollLeft - from;
+    let index = nearestStop(track.scrollLeft);
+    if (index === nearestStop(from) && Math.abs(dragged) > 40) index += Math.sign(dragged);
+    goTo(index); // liga .is-animating antes de soltar o arraste: o snap nunca religa no meio
+    track.classList.remove('is-dragging');
+  };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+
+  track.addEventListener(
+    'click',
+    (e) => {
+      if (!blockClick) return;
+      blockClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+    true
+  );
+  track.addEventListener('dragstart', (e) => e.preventDefault());
+
+  /* ---- Trackpad, toque e teclado ---- */
+  const isPinnedOnScreen = () => {
+    const rect = carousel.getBoundingClientRect();
+    return rect.top <= stickyTop + 1 && rect.bottom >= stickyTop + sticky.offsetHeight - 1;
+  };
+
+  track.addEventListener(
+    'wheel',
+    (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // vertical: a página rola normalmente
+      e.stopPropagation(); // o Lenis cuida só da rolagem vertical
+      if (!pinned) {
+        cancelAnimation(); // horizontal no modo nativo: scroll nativo do trilho
+        return;
+      }
+      // Horizontal no modo preso: vira rolagem da página, que move os cards
+      if (!isPinnedOnScreen()) return;
+      e.preventDefault();
+      pending = null;
+      const dy = e.deltaX / PIN_SPEED;
+      if (lenis) lenis.scrollTo(lenis.targetScroll + dy);
+      else window.scrollBy(0, dy);
+    },
+    { passive: false }
+  );
+  track.addEventListener('touchstart', () => !pinned && cancelAnimation(), { passive: true });
+
+  // Qualquer rolagem do usuário no modo preso descarta o destino das setas
+  window.addEventListener('wheel', () => pinned && (pending = null), { passive: true });
+
+  track.addEventListener('keydown', (e) => {
+    if (!pinned || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    e.preventDefault();
+    move(e.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  // Tab num link de um card fora da tela: leva a página até ele
+  track.addEventListener('focusin', (e) => {
+    if (!pinned) return;
+    const slide = e.target.closest('.carousel__slide');
+    const i = slides.indexOf(slide);
+    if (i === -1) return;
+    const left = boxes[i].left - x;
+    if (left < 0 || left + boxes[i].width > track.clientWidth) goTo(Math.min(i, stops.length - 1));
+  });
+
+  track.addEventListener('scroll', scheduleRender, { passive: true });
+  window.addEventListener('scroll', () => pinned && scheduleRender(), { passive: true });
+
+  /* ---- Acessibilidade e idioma ---- */
+  function applyLabels() {
+    carousel.setAttribute('aria-roledescription', t('projects.carousel'));
+    carousel.setAttribute('aria-label', t('projects.carouselLabel'));
+    prevBtn.setAttribute('aria-label', t('projects.prev'));
+    nextBtn.setAttribute('aria-label', t('projects.next'));
+    slides.forEach((slide, i) =>
+      slide.setAttribute('aria-label', `${i + 1} ${t('projects.slideOf')} ${slides.length}`)
+    );
+    [...dotsBox.children].forEach((dot, i) => {
+      const title = slides[i].querySelector('h3');
+      const name = title ? title.textContent.replace(/\s+/g, ' ').trim() : String(i + 1);
+      dot.setAttribute('aria-label', `${t('projects.goTo')} ${name}`);
+    });
+  }
+  document.addEventListener('portfolio:lang', applyLabels);
+
+  /* ---- Entrada em cascata e medição ---- */
+  watchVisibility(
+    carousel,
+    (visible) => {
+      if (!visible || isNear) return;
+      isNear = true;
+      scheduleRender();
+    },
+    '400px 0px'
+  );
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    carousel.classList.add('is-in');
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        carousel.classList.add('is-in');
+        observer.disconnect();
+      },
+      { rootMargin: '0px 0px -15% 0px' }
+    );
+    observer.observe(carousel);
+  }
+
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleMeasure).observe(track);
+  window.addEventListener('resize', scheduleMeasure);
+  if (finePointer.addEventListener) finePointer.addEventListener('change', scheduleMeasure);
+  measure();
+  applyLabels();
 }
 
 /* --------------------------------------------------------------------

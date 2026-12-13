@@ -29,7 +29,7 @@
     <header class="portfolio-chat__header">
       <div class="portfolio-chat__identity">
         <span class="portfolio-chat__avatar-wrap">
-          <img class="portfolio-chat__avatar" src="${img}ia.jpg" alt="" aria-hidden="true">
+          <img class="portfolio-chat__avatar" src="${img}ia-avatar.webp" alt="" aria-hidden="true">
           <span class="portfolio-chat__presence" aria-hidden="true"></span>
         </span>
         <div class="portfolio-chat__heading">
@@ -44,7 +44,7 @@
     </header>
     <div class="portfolio-chat__messages" data-chat-messages role="log" aria-live="polite" aria-relevant="additions">
       <div class="portfolio-chat__intro" data-chat-intro>
-        <img class="portfolio-chat__intro-avatar" src="${img}ia.jpg" alt="" aria-hidden="true">
+        <img class="portfolio-chat__intro-avatar" src="${img}ia-avatar.webp" alt="" aria-hidden="true">
         <p class="portfolio-chat__intro-title" data-chat-copy="introTitle"></p>
         <p class="portfolio-chat__intro-text" data-chat-copy="introText"></p>
         <span class="portfolio-chat__scope" data-chat-copy="scope"></span>
@@ -136,7 +136,7 @@
     const sendButton = mount.querySelector("[data-chat-send]");
     const counter = mount.querySelector("[data-chat-counter]");
     const avatarSrc = mount.querySelector(".portfolio-chat__avatar").getAttribute("src");
-    const blockedImageSrc = avatarSrc.replace(/ia\.jpg$/, "pode_nao.jpg");
+    const blockedImageSrc = avatarSrc.replace(/ia-avatar\.webp$/, "pode_nao.jpg");
     const conversation = [];
     let isSending = false;
 

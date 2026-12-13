@@ -44,7 +44,9 @@ Para iniciar como em produção, use `npm start`.
 | `OPENAI_API_KEY` | Sim para o chat | Sem valor | Chave privada da plataforma OpenAI. |
 | `OPENAI_MODEL` | Não | `gpt-4o-mini` | Modelo usado para gerar respostas. |
 | `PORT` | Não | `3000` | Porta HTTP; normalmente definida pelo provedor de hospedagem. |
-| `SITE_URL` | Recomendado | Host da requisição | URL pública do site (ex.: `https://seudominio.com`), usada em canonical, Open Graph, `robots.txt` e `sitemap.xml`. |
+| `SITE_URL` | Recomendado | Domínio de produção da Vercel ou host da requisição | URL pública do site (ex.: `https://seudominio.com`), usada em canonical, Open Graph, `robots.txt` e `sitemap.xml`. |
+| `GOOGLE_SITE_VERIFICATION` | Não | Sem valor | Código da meta de verificação do Google Search Console (só o valor de `content`). |
+| `BING_SITE_VERIFICATION` | Não | Sem valor | Código da meta `msvalidate.01` do Bing Webmaster Tools. |
 
 Nunca publique o `.env` nem inclua chaves no HTML, JavaScript do navegador ou no histórico do Git. O `.gitignore` exclui arquivos de ambiente reais e permite versionar apenas `.env.example`.
 
@@ -56,6 +58,10 @@ Nunca publique o `.env` nem inclua chaves no HTML, JavaScript do navegador ou no
 | `GET` | `/api/widget` | Template Handlebars do widget. |
 | `POST` | `/api/chat` | Envia uma pergunta ao assistente. |
 | `GET` | `/health` | Health check da aplicação. |
+| `GET` | `/robots.txt` | Regras para buscadores; em deploys de preview bloqueia tudo. |
+| `GET` | `/sitemap.xml` | Sitemap com a página e as imagens de conteúdo (lidas do `index.html`). |
+| `GET` | `/site.webmanifest` | Manifesto com nome e ícones do site. |
+| `GET` | `/llms.txt` | Resumo em Markdown (base do al.ai) para buscadores com IA. |
 
 O endpoint de chat aceita JSON com `message` e, opcionalmente, `history`. As respostas sobre Henrique devem se basear nos documentos do portfólio; informações ausentes não devem ser inventadas.
 
@@ -86,6 +92,26 @@ O projeto é uma aplicação Node.js convencional e não depende de Vercel nem d
 5. Configure o health check em `/health`, se a plataforma oferecer essa opção.
 
 O servidor escuta em `0.0.0.0` e usa a porta informada em `PORT`. Não envie credenciais no repositório; configure-as diretamente no painel do serviço de hospedagem.
+
+## SEO
+
+O que já está no código:
+
+- `title`, meta description, canonical, Open Graph e Twitter Card com imagem 1200×630 (`assets/image/og-cover.jpg`).
+- Dados estruturados (JSON-LD): `WebSite`, `ProfilePage`, `Person` e a lista de projetos (`ItemList` de `SoftwareSourceCode`). Ao adicionar um projeto, atualize também o bloco JSON-LD no `<head>` do `index.html`.
+- HTML semântico: um único `h1`, seções rotuladas pelos títulos (`aria-labelledby`), `rel="me"` nos perfis oficiais e o texto completo em português já no HTML (crawlers sem JavaScript veem o mesmo conteúdo).
+- `robots.txt`, `sitemap.xml` com imagens, `X-Robots-Tag: noindex` em `/api/*` e `/health`, e bloqueio total de indexação em deploys de preview da Vercel (`VERCEL_ENV` diferente de `production`).
+- Imagens em WebP no tamanho exibido e ícones leves (favicon de 48px, que é o que o Google mostra na busca).
+
+Depois do deploy na Vercel:
+
+1. Em **Settings → Environment Variables**, defina `SITE_URL` com o domínio final (ex.: `https://seudominio.com`). Sem ela, o servidor usa `VERCEL_PROJECT_PRODUCTION_URL`.
+2. No [Google Search Console](https://search.google.com/search-console), adicione a propriedade do domínio. Verifique por DNS ou copie o código da meta tag para `GOOGLE_SITE_VERIFICATION` e faça um novo deploy.
+3. Em **Sitemaps**, envie `sitemap.xml`. Em **Inspeção de URL**, peça a indexação da página inicial.
+4. Opcional: repita no [Bing Webmaster Tools](https://www.bing.com/webmasters) (dá para importar do Search Console) com `BING_SITE_VERIFICATION`.
+5. Confira os dados estruturados no [Teste de pesquisa aprimorada](https://search.google.com/test/rich-results) e a prévia de compartilhamento no [Post Inspector do LinkedIn](https://www.linkedin.com/post-inspector/).
+
+Os assets em `/assets` ficam 7 dias em cache. Ao alterar CSS ou JS, mude o `?v=` dos links no `index.html`.
 
 ### Limitações conhecidas
 
