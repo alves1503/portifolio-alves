@@ -124,6 +124,30 @@ const translations = {
     'education.courseWexMeta': 'DIO, 2025',
     'education.courseN8n': 'Santander 2025 - Automação com N8N',
     'education.courseN8nMeta': 'Udemy, 2025',
+    'education.subtitle': 'Da graduação aos cursos rápidos: estudo de forma contínua o que aplico no dia a dia, de engenharia de software a automação e IA.',
+    'education.focusAreas': 'Áreas de foco',
+    'education.degreeTag1': 'Engenharia de software',
+    'education.degreeTag2': 'Estruturas de dados',
+    'education.degreeTag3': 'Desenvolvimento web',
+    'education.techTag1': 'Lógica de programação',
+    'education.techTag2': 'Banco de dados',
+    'education.techTag3': 'Redes',
+    'education.langTag1': 'Leitura de documentação',
+    'education.langTag2': 'Conteúdo técnico',
+    'education.badgeBrand': 'credencial',
+    'education.badgeStatus': 'aprendendo',
+    'education.badgeTechTitle': 'Formação técnica',
+    'education.badgeLangTitle': 'Inglês',
+    'education.badgeLangMeta': 'KNN · desde 2025',
+    'education.badgeLangLevel': 'Básico, em evolução',
+    'education.badgeProgress': '{n}% concluído',
+    'education.badgeDone': 'Concluído',
+    'education.badgeCourses': '{n} cursos',
+    'education.badgeFocus': 'Em foco',
+    'education.badgeHint': 'Arraste ou toque no crachá',
+    'education.bgPlay': 'Reproduzir vídeo de fundo',
+    'education.bgPause': 'Pausar vídeo de fundo',
+    'education.badgeHintStatic': 'Toque no crachá para trocar de aba',
     'contact.cursor': 'você',
     'contact.title': 'Vamos construir algo relevante juntos?',
     'contact.subtitle': 'Aberto a novos projetos, parcerias e oportunidades.',
@@ -268,6 +292,30 @@ const translations = {
     'education.courseWexMeta': 'DIO, 2025',
     'education.courseN8n': 'Santander 2025 - Automation with N8N',
     'education.courseN8nMeta': 'Udemy, 2025',
+    'education.subtitle': 'From my degree to short courses: I keep studying what I apply every day, from software engineering to automation and AI.',
+    'education.focusAreas': 'Focus areas',
+    'education.degreeTag1': 'Software engineering',
+    'education.degreeTag2': 'Data structures',
+    'education.degreeTag3': 'Web development',
+    'education.techTag1': 'Programming logic',
+    'education.techTag2': 'Databases',
+    'education.techTag3': 'Networking',
+    'education.langTag1': 'Reading documentation',
+    'education.langTag2': 'Technical content',
+    'education.badgeBrand': 'credential',
+    'education.badgeStatus': 'learning',
+    'education.badgeTechTitle': 'Technical program',
+    'education.badgeLangTitle': 'English',
+    'education.badgeLangMeta': 'KNN · since 2025',
+    'education.badgeLangLevel': 'Beginner, improving',
+    'education.badgeProgress': '{n}% complete',
+    'education.badgeDone': 'Completed',
+    'education.badgeCourses': '{n} courses',
+    'education.badgeFocus': 'In focus',
+    'education.badgeHint': 'Drag or tap the badge',
+    'education.bgPlay': 'Play background video',
+    'education.bgPause': 'Pause background video',
+    'education.badgeHintStatic': 'Tap the badge to switch tabs',
     'contact.cursor': 'you',
     'contact.title': 'Shall we build something meaningful together?',
     'contact.subtitle': 'Open to new projects, collaborations and opportunities.',
@@ -318,7 +366,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectHoverLabel();
   initProjectsCarousel();
   initContactCanvas();
+  initBgVideo();
   initTabs();
+  initBadge();
   initContactForm();
   initBackToTop();
 });
@@ -468,6 +518,11 @@ function initLanguageToggle() {
     document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
       const value = dict[el.getAttribute('data-i18n-attr')];
       if (value) el.setAttribute('placeholder', value);
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const value = dict[el.getAttribute('data-i18n-aria')];
+      if (value) el.setAttribute('aria-label', value);
     });
 
     const year = document.getElementById('year');
@@ -1487,6 +1542,8 @@ function initTabs() {
   const panels = document.querySelectorAll('.tab-panel');
 
   const activate = (btn, focus) => {
+    const prev = buttons.findIndex((b) => b.classList.contains('is-active'));
+    const index = buttons.indexOf(btn);
     buttons.forEach((b) => {
       const active = b === btn;
       b.classList.toggle('is-active', active);
@@ -1499,6 +1556,11 @@ function initTabs() {
       panel.hidden = !isTarget;
     });
     if (focus) btn.focus();
+    if (index !== prev) {
+      document.dispatchEvent(
+        new CustomEvent('portfolio:tab', { detail: { tab: btn.dataset.tab, index, prev } })
+      );
+    }
   };
 
   buttons.forEach((btn, index) => {
@@ -1515,6 +1577,307 @@ function initTabs() {
       }
     });
   });
+}
+
+/* --------------------------------------------------------------------
+   VÍDEO DE FUNDO (Formação) — só baixa e toca quando a seção está na tela
+   -------------------------------------------------------------------- */
+function initBgVideo() {
+  const section = document.querySelector('.js-bgvideo');
+  if (!section) return;
+  const video = section.querySelector('.js-bgvideo-video');
+  const toggle = section.querySelector('.js-bgvideo-toggle');
+  const icon = toggle.querySelector('i');
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  let userPaused = prefersReducedMotion || saveData;
+
+  const load = () => {
+    const source = video.querySelector('source[data-src]');
+    if (!source) return;
+    source.src = source.dataset.src;
+    source.removeAttribute('data-src');
+    video.load();
+  };
+
+  const sync = () => {
+    const paused = video.paused;
+    icon.className = `fa-solid ${paused ? 'fa-play' : 'fa-pause'}`;
+    toggle.setAttribute('aria-label', t(paused ? 'education.bgPlay' : 'education.bgPause'));
+  };
+
+  const play = () => {
+    load();
+    const attempt = video.play();
+    if (attempt) attempt.catch(sync);
+  };
+
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  document.addEventListener('portfolio:lang', sync);
+
+  toggle.addEventListener('click', () => {
+    userPaused = !video.paused;
+    if (userPaused) video.pause();
+    else play();
+  });
+
+  watchVisibility(section, (visible) => {
+    if (visible && !userPaused) play();
+    else if (!visible && !video.paused) video.pause();
+  });
+
+  sync();
+}
+
+/* --------------------------------------------------------------------
+   FORMAÇÃO — CRACHÁ INTERATIVO
+   Pêndulo amortecido: balança ao trocar de aba, pode ser arrastado
+   e um toque avança para a próxima aba.
+   -------------------------------------------------------------------- */
+function initBadge() {
+  const badge = document.querySelector('.js-idcard');
+  if (!badge) return;
+  const swing = badge.querySelector('.js-idcard-swing');
+  const card = badge.querySelector('.js-idcard-card');
+  const cred = badge.querySelector('.js-idcard-cred');
+  const hook = badge.querySelector('.idcard__hook');
+  const slides = [...badge.querySelectorAll('.idcard__slide')];
+  const tabButtons = [...document.querySelectorAll('.tab-btn')];
+
+  const STIFFNESS = 38; // força de retorno (1/s²)
+  const DAMPING = 2.2; // atrito (1/s)
+  const MAX_ANGLE = 32; // graus
+  const animate = !prefersReducedMotion;
+
+  let angle = 0;
+  let velocity = 0;
+  let last = 0;
+  let running = false;
+  let drag = null;
+
+  const render = () => {
+    swing.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+  };
+
+  const stop = () => {
+    running = false;
+    ticker.remove(step);
+  };
+
+  function step(now) {
+    const dt = Math.min((now - (last || now)) / 1000, 1 / 30);
+    last = now;
+    if (!drag) {
+      velocity += (-STIFFNESS * angle - DAMPING * velocity) * dt;
+      angle = clamp(angle + velocity * dt, -MAX_ANGLE, MAX_ANGLE);
+      if (Math.abs(angle) < 0.03 && Math.abs(velocity) < 0.05) {
+        angle = 0;
+        velocity = 0;
+        render();
+        stop();
+        return;
+      }
+    }
+    render();
+  }
+
+  const start = () => {
+    if (running || !animate) return;
+    running = true;
+    last = 0;
+    ticker.add(step);
+  };
+
+  const kick = (impulse) => {
+    if (!animate) return;
+    velocity += impulse;
+    start();
+  };
+
+  // Texto de ajuda conforme o movimento estiver ativo ou não
+  const hint = badge.querySelector('.js-idcard-hint span');
+  hint.setAttribute('data-i18n', animate ? 'education.badgeHint' : 'education.badgeHintStatic');
+  hint.textContent = t(hint.getAttribute('data-i18n'));
+
+  // Aba ativa → credencial correspondente no crachá
+  document.addEventListener('portfolio:tab', ({ detail }) => {
+    slides.forEach((s) => s.classList.toggle('is-active', s.dataset.slide === detail.tab));
+    cred.classList.remove('is-stamp');
+    void cred.offsetWidth; // reinicia a animação de "carimbo"
+    cred.classList.add('is-stamp');
+    kick(detail.index > detail.prev ? -45 : 45);
+  });
+
+  const nextTab = () => {
+    const current = tabButtons.findIndex((b) => b.classList.contains('is-active'));
+    tabButtons[(current + 1) % tabButtons.length].click();
+  };
+
+  // Arrastar (o ângulo segue o ponteiro em volta do gancho) e tocar
+  const pointerAngle = (e) => {
+    const r = hook.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - r.bottom;
+    return (Math.atan2(-dx, dy) * 180) / Math.PI;
+  };
+
+  card.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    drag = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      time: performance.now(),
+      lastTime: performance.now(),
+      offset: pointerAngle(e) - angle,
+      moved: false
+    };
+    velocity = 0;
+    card.setPointerCapture(e.pointerId);
+    if (animate) {
+      badge.classList.add('is-dragging');
+      start();
+    }
+  });
+
+  card.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) drag.moved = true;
+    if (!animate) return;
+    const now = performance.now();
+    const dt = Math.max((now - drag.lastTime) / 1000, 0.001);
+    const target = clamp(pointerAngle(e) - drag.offset, -MAX_ANGLE, MAX_ANGLE);
+    velocity = velocity * 0.6 + ((target - angle) / dt) * 0.4;
+    angle = target;
+    drag.lastTime = now;
+  });
+
+  const release = (e, cancelled) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const isTap = !cancelled && !drag.moved && performance.now() - drag.time < 450;
+    drag = null;
+    badge.classList.remove('is-dragging');
+    velocity = clamp(velocity, -300, 300);
+    start();
+    if (isTap) nextTab();
+  };
+
+  card.addEventListener('pointerup', (e) => release(e, false));
+  card.addEventListener('pointercancel', (e) => release(e, true));
+
+  // Inclinação 3D + brilho seguindo o mouse
+  if (hasFinePointer && animate) {
+    card.addEventListener('pointermove', (e) => {
+      if (drag) return;
+      const r = card.getBoundingClientRect();
+      const x = clamp((e.clientX - r.left) / r.width, 0, 1);
+      const y = clamp((e.clientY - r.top) / r.height, 0, 1);
+      card.classList.add('is-tilting');
+      card.style.setProperty('--ry', `${((x - 0.5) * 14).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${((0.5 - y) * 10).toFixed(2)}deg`);
+      card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.classList.remove('is-tilting');
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  // Balança uma vez ao aparecer na tela
+  let entered = false;
+  watchVisibility(
+    badge,
+    (visible) => {
+      if (!visible || entered) return;
+      entered = true;
+      kick(60);
+    },
+    '0px 0px -25% 0px'
+  );
+
+  initBadgeProgress(badge);
+  initBadgeCourses(badge, kick);
+}
+
+/** Barras de progresso calculadas pelas datas (data-start / data-end). */
+function initBadgeProgress(badge) {
+  const items = [...badge.querySelectorAll('.js-idcard-progress')];
+
+  const update = () => {
+    const now = Date.now();
+    items.forEach((el) => {
+      const start = Date.parse(el.dataset.start);
+      const end = Date.parse(el.dataset.end);
+      const pct = Math.round(clamp((now - start) / (end - start), 0, 1) * 100);
+      el.style.setProperty('--p', pct);
+      el.querySelector('.idcard__pct').textContent =
+        pct >= 100 ? t('education.badgeDone') : t('education.badgeProgress').replace('{n}', pct);
+    });
+  };
+
+  update();
+  document.addEventListener('portfolio:lang', update);
+}
+
+/** Cursos: contador, carimbos no crachá e o curso "em foco" ao passar o mouse/tocar. */
+function initBadgeCourses(badge, kick) {
+  const list = document.querySelector('.js-course-list');
+  if (!list) return;
+  const courses = [...list.querySelectorAll('.course')];
+  const kicker = badge.querySelector('.js-course-kicker');
+  const title = badge.querySelector('.js-course-title');
+  const meta = badge.querySelector('.js-course-meta');
+  const stampsWrap = badge.querySelector('.js-course-stamps');
+  const count = document.querySelector('.js-course-count');
+  const text = (el) => el.textContent.replace(/\s+/g, ' ').trim();
+  let focused = null;
+
+  const stamps = courses.map((course, i) => {
+    course.style.setProperty('--i', i);
+    const stamp = document.createElement('i');
+    stamp.className = course.querySelector('.course__icon i').className;
+    stampsWrap.append(stamp);
+    return stamp;
+  });
+
+  if (count) count.textContent = courses.length;
+
+  const render = () => {
+    stamps.forEach((stamp, i) => stamp.classList.toggle('is-lit', courses[i] === focused));
+    courses.forEach((course) => course.classList.toggle('is-lit', course === focused));
+    if (focused) {
+      kicker.textContent = t('education.badgeFocus');
+      title.textContent = text(focused.querySelector('h3'));
+      meta.textContent = text(focused.querySelector('.edu-item__meta'));
+      return;
+    }
+    const platforms = new Set(
+      courses.map((c) => text(c.querySelector('.edu-item__meta')).split(',')[0].trim())
+    );
+    kicker.textContent = t('education.tabCourses');
+    title.textContent = t('education.badgeCourses').replace('{n}', courses.length);
+    meta.textContent = [...platforms].join(' · ');
+  };
+
+  const focus = (course) => {
+    if (focused === course) return;
+    const prev = courses.indexOf(focused);
+    focused = course;
+    render();
+    if (course) kick(courses.indexOf(course) > prev ? -12 : 12);
+  };
+
+  courses.forEach((course) => {
+    course.addEventListener('pointerenter', () => focus(course));
+    course.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse' && focused === course) focus(null);
+    });
+  });
+
+  render();
+  document.addEventListener('portfolio:lang', render);
 }
 
 /* --------------------------------------------------------------------

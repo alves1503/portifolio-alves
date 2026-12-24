@@ -3,3 +3,5 @@ node_modules/
 .env.*
 !.env.example
 npm-debug.log*
+# Vídeo original (pesado); o site usa animation-720.mp4
+assets/videos/animation.mp4

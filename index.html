@@ -314,7 +314,7 @@
     />
     <!-- Styles -->
     <!-- ?v=: os assets ficam 7 dias em cache; mude a versão ao alterar CSS/JS -->
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261213-3" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261224-5" />
     <link rel="stylesheet" href="assets/css/chat-widget.css?v=20261213-3" />
     <!-- Ícones leves (o favicon.png original tem 1,5 MB); o de 48px é o que o Google mostra na busca -->
     <link rel="icon" href="/assets/icons/favicon-48.png" sizes="48x48" type="image/png" />
@@ -1470,173 +1470,377 @@
       </section>
 
       <!-- ============ FORMAÇÃO ============ -->
-      <section class="section education" id="formacao" aria-labelledby="education-title">
+      <section class="section education js-bgvideo" id="formacao" aria-labelledby="education-title">
+        <!-- Vídeo de fundo decorativo (só baixa e toca quando a seção está na tela) -->
+        <div class="edu-bg" aria-hidden="true">
+          <video
+            class="edu-bg__video js-bgvideo-video"
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            preload="none"
+            tabindex="-1"
+            poster="assets/image/animation-poster.webp"
+            width="1280"
+            height="720"
+          >
+            <source data-src="assets/videos/animation-720.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <button
+          type="button"
+          class="edu-bg__toggle js-bgvideo-toggle"
+          aria-label="Reproduzir vídeo de fundo"
+        >
+          <i class="fa-solid fa-play" aria-hidden="true"></i>
+        </button>
+
         <div class="container">
-          <header class="section-head">
-            <h2 id="education-title" class="section-title js-title" data-i18n="education.title">
-              Formação e aprendizado contínuo
-            </h2>
-          </header>
+          <div class="edu__layout">
+            <div class="edu__main">
+              <header class="section-head">
+                <h2 id="education-title" class="section-title js-title" data-i18n="education.title">
+                  Formação e aprendizado contínuo
+                </h2>
+                <p class="section-sub" data-i18n="education.subtitle">
+                  Da graduação aos cursos rápidos: estudo de forma contínua o que aplico no dia a
+                  dia, de engenharia de software a automação e IA.
+                </p>
+              </header>
 
-          <div class="tabs">
-            <div class="tabs__buttons" role="tablist" aria-label="Categorias de formação">
-              <button
-                class="tab-btn is-active"
-                role="tab"
-                aria-selected="true"
-                aria-controls="tab-grad"
-                id="tabbtn-grad"
-                data-tab="grad"
-              >
-                <span data-i18n="education.tabDegree">Graduação</span>
-              </button>
-              <button
-                class="tab-btn"
-                role="tab"
-                aria-selected="false"
-                aria-controls="tab-tec"
-                id="tabbtn-tec"
-                data-tab="tec"
-                tabindex="-1"
-              >
-                <span data-i18n="education.tabTech">Certificação técnica</span>
-              </button>
-              <button
-                class="tab-btn"
-                role="tab"
-                aria-selected="false"
-                aria-controls="tab-idi"
-                id="tabbtn-idi"
-                data-tab="idi"
-                tabindex="-1"
-              >
-                <span data-i18n="education.tabLang">Idiomas</span>
-              </button>
-              <button
-                class="tab-btn"
-                role="tab"
-                aria-selected="false"
-                aria-controls="tab-cursos"
-                id="tabbtn-cursos"
-                data-tab="cursos"
-                tabindex="-1"
-              >
-                <span data-i18n="education.tabCourses">Cursos</span>
-              </button>
+              <div class="tabs">
+                <div class="tabs__buttons" role="tablist" aria-label="Categorias de formação">
+                  <button
+                    class="tab-btn is-active"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="tab-grad"
+                    id="tabbtn-grad"
+                    data-tab="grad"
+                  >
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                    <span data-i18n="education.tabDegree">Graduação</span>
+                  </button>
+                  <button
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="tab-tec"
+                    id="tabbtn-tec"
+                    data-tab="tec"
+                    tabindex="-1"
+                  >
+                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                    <span data-i18n="education.tabTech">Certificação técnica</span>
+                  </button>
+                  <button
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="tab-idi"
+                    id="tabbtn-idi"
+                    data-tab="idi"
+                    tabindex="-1"
+                  >
+                    <i class="fa-solid fa-language" aria-hidden="true"></i>
+                    <span data-i18n="education.tabLang">Idiomas</span>
+                  </button>
+                  <button
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="tab-cursos"
+                    id="tabbtn-cursos"
+                    data-tab="cursos"
+                    tabindex="-1"
+                  >
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    <span data-i18n="education.tabCourses">Cursos</span>
+                    <span class="tab-btn__count js-course-count" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <div class="tabs__panels">
+                  <div
+                    class="tab-panel is-active"
+                    id="tab-grad"
+                    role="tabpanel"
+                    aria-labelledby="tabbtn-grad"
+                    tabindex="0"
+                  >
+                    <div class="edu-item edu-item--lead">
+                      <h3 data-i18n="education.degreeTitle">
+                        Graduação em Análise e Desenvolvimento de Sistemas
+                      </h3>
+                      <p class="edu-item__meta" data-i18n="education.degreeMeta">
+                        Pontifícia Universidade Católica de Minas Gerais, 2025 a 2028
+                      </p>
+                      <p data-i18n="education.degreeText">
+                        Formação voltada a engenharia de software, estruturas de dados e
+                        desenvolvimento web.
+                      </p>
+                      <ul class="tags edu-tags" data-i18n-aria="education.focusAreas" aria-label="Áreas de foco">
+                        <li data-i18n="education.degreeTag1">Engenharia de software</li>
+                        <li data-i18n="education.degreeTag2">Estruturas de dados</li>
+                        <li data-i18n="education.degreeTag3">Desenvolvimento web</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div
+                    class="tab-panel"
+                    id="tab-tec"
+                    role="tabpanel"
+                    aria-labelledby="tabbtn-tec"
+                    tabindex="0"
+                    hidden
+                  >
+                    <div class="edu-item edu-item--lead">
+                      <h3 data-i18n="education.techTitle">
+                        Formação técnica em qualificação profissional
+                      </h3>
+                      <p class="edu-item__meta" data-i18n="education.techMeta">
+                        Pontifícia Universidade Católica de Minas Gerais, 2025 a 2026
+                      </p>
+                      <p data-i18n="education.techText">
+                        Fundamentos sólidos em lógica de programação, Front-End, Back-End, banco de
+                        dados e redes.
+                      </p>
+                      <ul class="tags edu-tags" data-i18n-aria="education.focusAreas" aria-label="Áreas de foco">
+                        <li data-i18n="education.techTag1">Lógica de programação</li>
+                        <li>Front-End</li>
+                        <li>Back-End</li>
+                        <li data-i18n="education.techTag2">Banco de dados</li>
+                        <li data-i18n="education.techTag3">Redes</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div
+                    class="tab-panel"
+                    id="tab-idi"
+                    role="tabpanel"
+                    aria-labelledby="tabbtn-idi"
+                    tabindex="0"
+                    hidden
+                  >
+                    <div class="edu-item edu-item--lead">
+                      <h3 data-i18n="education.langTitle">Inglês — Nível básico</h3>
+                      <p class="edu-item__meta" data-i18n="education.langMeta">
+                        KNN / Knowledge Now, desde 2025
+                      </p>
+                      <p data-i18n="education.langText">
+                        Inglês em desenvolvimento, com capacidade para leitura de documentação
+                        técnica e compreensão de conteúdos de tecnologia.
+                      </p>
+                      <ul class="tags edu-tags" data-i18n-aria="education.focusAreas" aria-label="Áreas de foco">
+                        <li data-i18n="education.langTag1">Leitura de documentação</li>
+                        <li data-i18n="education.langTag2">Conteúdo técnico</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div
+                    class="tab-panel"
+                    id="tab-cursos"
+                    role="tabpanel"
+                    aria-labelledby="tabbtn-cursos"
+                    tabindex="0"
+                    hidden
+                  >
+                    <ul class="course-list js-course-list">
+                      <li class="edu-item course">
+                        <span class="course__icon" aria-hidden="true"
+                          ><i class="fa-brands fa-html5"></i
+                        ></span>
+                        <div class="course__body">
+                          <h3 data-i18n="education.courseHtml">HTML5 e CSS3</h3>
+                          <p class="edu-item__meta" data-i18n="education.courseHtmlMeta">
+                            Curso em Vídeo, 2025
+                          </p>
+                        </div>
+                      </li>
+                      <li class="edu-item course">
+                        <span class="course__icon" aria-hidden="true"
+                          ><i class="fa-solid fa-code-branch"></i
+                        ></span>
+                        <div class="course__body">
+                          <h3 data-i18n="education.courseAlgorithms">
+                            Algoritmos e lógica de programação
+                          </h3>
+                          <p class="edu-item__meta" data-i18n="education.courseAlgorithmsMeta">
+                            Udemy, 2025
+                          </p>
+                        </div>
+                      </li>
+                      <li class="edu-item course">
+                        <span class="course__icon" aria-hidden="true"
+                          ><i class="fa-brands fa-figma"></i
+                        ></span>
+                        <div class="course__body">
+                          <h3 data-i18n="education.courseFigma">
+                            PRO FIGMA | UI DESIGN com Figma do zero ao especialista
+                          </h3>
+                          <p class="edu-item__meta" data-i18n="education.courseFigmaMeta">
+                            Udemy, 2025
+                          </p>
+                        </div>
+                      </li>
+                      <li class="edu-item course">
+                        <span class="course__icon" aria-hidden="true"
+                          ><i class="fa-solid fa-wand-magic-sparkles"></i
+                        ></span>
+                        <div class="course__body">
+                          <h3 data-i18n="education.courseGemini">Imersão IA Google Gemini</h3>
+                          <p class="edu-item__meta" data-i18n="education.courseGeminiMeta">
+                            Alura, 2025
+                          </p>
+                        </div>
+                      </li>
+                      <li class="edu-item course">
+                        <span class="course__icon" aria-hidden="true"
+                          ><i class="fa-brands fa-git-alt"></i
+                        ></span>
+                        <div class="course__body">
+                          <h3 data-i18n="education.courseGit">Git e GitHub do básico ao avançado</h3>
+                          <p class="edu-item__meta" data-i18n="education.courseGitMeta">
+                            Udemy, 2025
+                          </p>
+                        </div>
+                      </li>
+                      <li class="edu-item course">
+                        <span class="course__icon" aria-hidden="true"
+                          ><i class="fa-solid fa-gears"></i
+                        ></span>
+                        <div class="course__body">
+                          <h3 data-i18n="education.courseWex">WEX - End to End Engineering</h3>
+                          <p class="edu-item__meta" data-i18n="education.courseWexMeta">
+                            DIO, 2025
+                          </p>
+                        </div>
+                      </li>
+                      <li class="edu-item course">
+                        <span class="course__icon" aria-hidden="true"
+                          ><i class="fa-solid fa-diagram-project"></i
+                        ></span>
+                        <div class="course__body">
+                          <h3 data-i18n="education.courseN8n">Santander 2025 - Automação com N8N</h3>
+                          <p class="edu-item__meta" data-i18n="education.courseN8nMeta">
+                            Udemy, 2025
+                          </p>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="tabs__panels">
-              <div
-                class="tab-panel is-active"
-                id="tab-grad"
-                role="tabpanel"
-                aria-labelledby="tabbtn-grad"
-                tabindex="0"
-              >
-                <div class="edu-item edu-item--lead">
-                  <h3 data-i18n="education.degreeTitle">
-                    Graduação em Análise e Desenvolvimento de Sistemas
-                  </h3>
-                  <p class="edu-item__meta" data-i18n="education.degreeMeta">
-                    Pontifícia Universidade Católica de Minas Gerais, 2025 a 2028
-                  </p>
-                  <p data-i18n="education.degreeText">
-                    Formação voltada a engenharia de software, estruturas de dados e desenvolvimento
-                    web.
-                  </p>
+            <!-- Crachá interativo: reage às abas, balança ao arrastar e troca de aba ao clicar -->
+            <aside class="idcard js-idcard" aria-labelledby="idcard-title">
+              <span class="idcard__hook" aria-hidden="true"></span>
+              <div class="idcard__swing js-idcard-swing">
+                <span class="idcard__strap" aria-hidden="true"
+                  ><span>aprendizado contínuo · continuous learning · aprendizado contínuo ·</span></span
+                >
+                <span class="idcard__clip" aria-hidden="true"></span>
+                <div class="idcard__card js-idcard-card">
+                  <span class="idcard__shine" aria-hidden="true"></span>
+                  <span class="idcard__slot" aria-hidden="true"></span>
+
+                  <div class="idcard__top">
+                    <span class="idcard__brand"
+                      ><i class="fa-solid fa-hashtag" aria-hidden="true"></i>
+                      <span data-i18n="education.badgeBrand">credencial</span></span
+                    >
+                    <span class="idcard__status"
+                      ><span class="status-card__dot" aria-hidden="true"></span
+                      ><span data-i18n="education.badgeStatus">aprendendo</span></span
+                    >
+                  </div>
+
+                  <div class="idcard__photo">
+                    <img
+                      src="assets/image/foto.webp"
+                      alt=""
+                      width="720"
+                      height="960"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </div>
+
+                  <p class="idcard__name" id="idcard-title">Henrique Alves</p>
+                  <p class="idcard__role" data-i18n="about.role">Desenvolvedor Full-Stack</p>
+
+                  <div class="idcard__cred js-idcard-cred">
+                    <div class="idcard__slide is-active" data-slide="grad">
+                      <span class="idcard__kicker" data-i18n="education.tabDegree">Graduação</span>
+                      <strong class="idcard__title">ADS</strong>
+                      <span class="idcard__meta">PUC Minas · 2025 — 2028</span>
+                      <span
+                        class="idcard__progress js-idcard-progress"
+                        data-start="2025-02-01"
+                        data-end="2028-12-31"
+                        ><span class="idcard__bar"><i></i></span
+                        ><span class="idcard__pct"></span
+                      ></span>
+                    </div>
+
+                    <div class="idcard__slide" data-slide="tec">
+                      <span class="idcard__kicker" data-i18n="education.tabTech"
+                        >Certificação técnica</span
+                      >
+                      <strong class="idcard__title" data-i18n="education.badgeTechTitle"
+                        >Formação técnica</strong
+                      >
+                      <span class="idcard__meta">PUC Minas · 2025 — 2026</span>
+                      <span
+                        class="idcard__progress js-idcard-progress"
+                        data-start="2025-02-01"
+                        data-end="2026-12-31"
+                        ><span class="idcard__bar"><i></i></span
+                        ><span class="idcard__pct"></span
+                      ></span>
+                    </div>
+
+                    <div class="idcard__slide" data-slide="idi">
+                      <span class="idcard__kicker" data-i18n="education.tabLang">Idiomas</span>
+                      <strong class="idcard__title" data-i18n="education.badgeLangTitle"
+                        >Inglês</strong
+                      >
+                      <span class="idcard__meta" data-i18n="education.badgeLangMeta"
+                        >KNN · desde 2025</span
+                      >
+                      <span class="idcard__level">
+                        <span class="idcard__steps" aria-hidden="true"
+                          ><i class="is-on"></i><i class="is-next"></i><i></i
+                        ></span>
+                        <span data-i18n="education.badgeLangLevel">Básico, em evolução</span>
+                      </span>
+                    </div>
+
+                    <div class="idcard__slide" data-slide="cursos">
+                      <span class="idcard__kicker js-course-kicker"></span>
+                      <strong class="idcard__title js-course-title"></strong>
+                      <span class="idcard__meta js-course-meta"></span>
+                      <span class="idcard__stamps js-course-stamps" aria-hidden="true"></span>
+                    </div>
+                  </div>
+
+                  <div class="idcard__foot" aria-hidden="true">
+                    <span class="idcard__barcode"></span>
+                    <span class="idcard__id">HA · 2025 — ∞</span>
+                  </div>
                 </div>
               </div>
-
-              <div
-                class="tab-panel"
-                id="tab-tec"
-                role="tabpanel"
-                aria-labelledby="tabbtn-tec"
-                tabindex="0"
-                hidden
-              >
-                <div class="edu-item edu-item--lead">
-                  <h3 data-i18n="education.techTitle">
-                    Formação técnica em qualificação profissional
-                  </h3>
-                  <p class="edu-item__meta" data-i18n="education.techMeta">
-                    Pontifícia Universidade Católica de Minas Gerais, 2025 a 2026
-                  </p>
-                  <p data-i18n="education.techText">
-                    Fundamentos sólidos em lógica de programação, Front-End, Back-End, banco de
-                    dados e redes.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                class="tab-panel"
-                id="tab-idi"
-                role="tabpanel"
-                aria-labelledby="tabbtn-idi"
-                tabindex="0"
-                hidden
-              >
-                <div class="edu-item edu-item--lead">
-                  <h3 data-i18n="education.langTitle">Inglês — Nível básico</h3>
-                  <p class="edu-item__meta" data-i18n="education.langMeta">
-                    KNN / Knowledge Now, desde 2025
-                  </p>
-                  <p data-i18n="education.langText">
-                    Inglês em desenvolvimento, com capacidade para leitura de documentação técnica e
-                    compreensão de conteúdos de tecnologia.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                class="tab-panel"
-                id="tab-cursos"
-                role="tabpanel"
-                aria-labelledby="tabbtn-cursos"
-                tabindex="0"
-                hidden
-              >
-                <ul class="course-list">
-                  <li class="edu-item">
-                    <h3 data-i18n="education.courseHtml">HTML5 e CSS3</h3>
-                    <p class="edu-item__meta" data-i18n="education.courseHtmlMeta">
-                      Curso em Vídeo, 2025
-                    </p>
-                  </li>
-                  <li class="edu-item">
-                    <h3 data-i18n="education.courseAlgorithms">
-                      Algoritmos e lógica de programação
-                    </h3>
-                    <p class="edu-item__meta" data-i18n="education.courseAlgorithmsMeta">
-                      Udemy, 2025
-                    </p>
-                  </li>
-                  <li class="edu-item">
-                    <h3 data-i18n="education.courseFigma">
-                      PRO FIGMA | UI DESIGN com Figma do zero ao especialista
-                    </h3>
-                    <p class="edu-item__meta" data-i18n="education.courseFigmaMeta">Udemy, 2025</p>
-                  </li>
-                  <li class="edu-item">
-                    <h3 data-i18n="education.courseGemini">Imersão IA Google Gemini</h3>
-                    <p class="edu-item__meta" data-i18n="education.courseGeminiMeta">Alura, 2025</p>
-                  </li>
-                  <li class="edu-item">
-                    <h3 data-i18n="education.courseGit">Git e GitHub do básico ao avançado</h3>
-                    <p class="edu-item__meta" data-i18n="education.courseGitMeta">Udemy, 2025</p>
-                  </li>
-                  <li class="edu-item">
-                    <h3 data-i18n="education.courseWex">WEX - End to End Engineering</h3>
-                    <p class="edu-item__meta" data-i18n="education.courseWexMeta">DIO, 2025</p>
-                  </li>
-                  <li class="edu-item">
-                    <h3 data-i18n="education.courseN8n">Santander 2025 - Automação com N8N</h3>
-                    <p class="edu-item__meta" data-i18n="education.courseN8nMeta">Udemy, 2025</p>
-                  </li>
-                </ul>
-              </div>
-            </div>
+              <p class="idcard__hint js-idcard-hint" aria-hidden="true">
+                <i class="fa-regular fa-hand-pointer"></i>
+                <span></span>
+              </p>
+            </aside>
           </div>
         </div>
       </section>
@@ -1785,7 +1989,7 @@
     </footer>
 
     <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
-    <script src="assets/js/app.js?v=20261213-3" defer></script>
+    <script src="assets/js/app.js?v=20261224-5" defer></script>
     <script src="assets/js/chat-widget.js?v=20261213-3" defer></script>
   </body>
 </html>
